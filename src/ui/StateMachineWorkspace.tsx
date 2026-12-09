@@ -12,6 +12,7 @@ import {
 } from '../editor/session';
 import { useDiagramInteraction } from '../editor/useDiagramInteraction';
 import type { LayoutComparison, LayoutDirection, LayoutMetrics, StateMachineDocument } from '../types/graph';
+import { downloadFile } from '../shared/download';
 import { DiagnosticsPanel } from './DiagnosticsPanel';
 import { ELEMENT_OPTIONS } from './elementOptions';
 import { Inspector } from './Inspector';
@@ -21,22 +22,17 @@ import { Toolbar } from './Toolbar';
 const SAVE_FILE_NAME = 'state-machine-layout.json';
 const SVG_FILE_NAME = 'state-machine-diagram.svg';
 
-function download(name: string, content: string, type: string) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+export interface StateMachineWorkspaceProps {
+  isActive?: boolean;
 }
 
-export function StateMachineWorkspace() {
+export function StateMachineWorkspace({ isActive = true }: StateMachineWorkspaceProps = {}) {
   const [doc, setDoc] = useState<StateMachineDocument | null>(null);
   const [comparison, setComparison] = useState<LayoutComparison | null>(null);
   const [status, setStatus] = useState({ text: '載入範例或匯入 JSON 開始。', isError: false });
   const [direction, setDirection] = useState<LayoutDirection>('LR');
   const notify = useCallback((text: string) => setStatus({ text, isError: false }), []);
-  const editor = useDiagramInteraction(doc, setDoc, notify, direction);
+  const editor = useDiagramInteraction(doc, setDoc, notify, direction, isActive);
   const lastMetrics = useRef<LayoutMetrics | null>(null);
   // Defer O(E^2) metric recomputation while actively dragging so large graphs stay responsive.
   const metrics = useMemo(() => {
@@ -94,7 +90,7 @@ export function StateMachineWorkspace() {
 
   const save = () => {
     if (!doc) return;
-    download(SAVE_FILE_NAME, backend.exportDocument(doc), 'application/json');
+    downloadFile(SAVE_FILE_NAME, backend.exportDocument(doc), 'application/json');
     notify(`已匯出 ${SAVE_FILE_NAME}。`);
   };
 
@@ -104,7 +100,7 @@ export function StateMachineWorkspace() {
     try {
       // Only exporting needs React's server renderer, so it is loaded on first use.
       const { exportSvg } = await import('../editor/exportSvg');
-      download(SVG_FILE_NAME, exportSvg(graph), 'image/svg+xml');
+      downloadFile(SVG_FILE_NAME, exportSvg(graph), 'image/svg+xml');
       notify(`已匯出 ${SVG_FILE_NAME}。`);
     } catch (error) {
       fail('匯出 SVG', error);

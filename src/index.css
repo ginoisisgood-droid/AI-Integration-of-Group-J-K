@@ -367,3 +367,135 @@ button:disabled {
 .mode-hint {
   color: #6b7280;
 }
+
+/* Unified Stage 2 header tabs & shared workspace panels */
+
+.app-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.diagram-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.diagram-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.diagram-tab:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.diagram-tab.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.diagram-tab .tab-sub {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.82;
+}
+
+.workspace-slot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.workspace-slot[hidden] {
+  display: none;
+}
+
+.btn-accent {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.btn-accent-dirty {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.side-panel .panel {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.side-panel .panel h2 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 0.88rem;
+  color: #111827;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+/* Sequence Diagram workspace layout inside unified app shell */
+
+.sequence-canvas-area {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: #f8fafc;
+}
+
+.sequence-canvas-host {
+  flex: 1;
+  min-height: 100%;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.seq-summary-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0.75rem;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.seq-summary-list dt {
+  color: #4b5563;
+}
+
+.seq-summary-list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.seq-help-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.78rem;
+  color: #4b5563;
+}
+
+.seq-help-list li {
+  margin-bottom: 0.25rem;
+}

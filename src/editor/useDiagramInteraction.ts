@@ -78,6 +78,7 @@ export function useDiagramInteraction(
   setDoc: (doc: StateMachineDocument) => void,
   notify: (message: string) => void,
   direction: LayoutDirection = 'LR',
+  isActive = true,
 ) {
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -222,6 +223,7 @@ export function useDiagramInteraction(
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (!isActive) return;
       // Keys typed into a form belong to the form.
       const target = event.target;
       if (
@@ -246,7 +248,7 @@ export function useDiagramInteraction(
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [doc, mode, selection, deleteWaypoint, remove, reset]);
+  }, [isActive, doc, mode, selection, deleteWaypoint, remove, reset]);
 
   // React registers wheel listeners as passive, which cannot stop page scroll/zoom.
   useEffect(() => {

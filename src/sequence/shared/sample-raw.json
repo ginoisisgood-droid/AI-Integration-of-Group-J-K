@@ -1,0 +1,72 @@
+{
+  "diagramId": "demo-sequence-1",
+  "lifelines": ["A", "B", "C", "D", "E", "F"],
+  "messages": [
+    {
+      "id": "occ1",
+      "interaction": "i1",
+      "sender": "A",
+      "receiver": "B"
+    },
+    {
+      "id": "occ2",
+      "interaction": "i2",
+      "sender": "B",
+      "receiver": "F"
+    },
+    {
+      "id": "occ3",
+      "interaction": "i3",
+      "sender": "C",
+      "receiver": "D"
+    },
+    {
+      "id": "occ4",
+      "interaction": "i4",
+      "sender": "D",
+      "receiver": "E"
+    },
+    {
+      "id": "occ5",
+      "interaction": "i1",
+      "sender": "A",
+      "receiver": "F"
+    },
+    {
+      "id": "occ6",
+      "interaction": "i7",
+      "sender": "C",
+      "receiver": "E"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "frag_alt_1",
+      "type": "alt",
+      "origin": "generated",
+      "messageIds": ["occ1", "occ2", "occ5"],
+      "interactions": []
+    },
+    {
+      "id": "frag_par_1",
+      "type": "par",
+      "origin": "generated",
+      "messageIds": ["occ3", "occ4"],
+      "interactions": []
+    },
+    {
+      "id": "frag_ignore_1",
+      "type": "ignore",
+      "origin": "generated",
+      "messageIds": ["occ3", "occ4", "occ6"],
+      "interactions": ["i3", "i7"]
+    },
+    {
+      "id": "frag_consider_1",
+      "type": "consider",
+      "origin": "generated",
+      "messageIds": ["occ1", "occ2"],
+      "interactions": ["i1", "i2"]
+    }
+  ]
+}

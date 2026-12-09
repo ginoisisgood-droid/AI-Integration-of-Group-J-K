@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ElementChoice } from '../editor/editorActions';
 import type { Mode } from '../editor/useDiagramInteraction';
 import type { LayoutDirection } from '../types/graph';
 import { ELEMENT_OPTIONS } from './elementOptions';
+import { FileButton } from './FileButton';
 
 export interface ToolbarProps {
   presetNames: string[];
@@ -20,29 +21,6 @@ export interface ToolbarProps {
   onModeChange: (mode: Mode) => void;
   onElementChange: (element: ElementChoice) => void;
   onDirectionChange: (direction: LayoutDirection) => void;
-}
-
-function FileButton({ label, onFile }: { label: string; onFile: (file: File) => void }) {
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <button type="button" onClick={() => input.current?.click()}>
-        {label}
-      </button>
-      <input
-        ref={input}
-        type="file"
-        accept=".json,application/json"
-        aria-label={label}
-        hidden
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          event.target.value = ''; // so that picking the same file again still fires
-          if (file) onFile(file);
-        }}
-      />
-    </>
-  );
 }
 
 export function Toolbar(props: ToolbarProps) {

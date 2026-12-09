@@ -248,7 +248,7 @@ export const BUILTIN_DEMOS = [
       ],
     },
   },
-  { id: "comparison-six-eleven", name: "4. 六條 lifelines 驗收圖", rawUrl: "./web/shared/six-eleven.json" },
+  { id: "comparison-six-eleven", name: "4. Six-Lifeline Editing Demo", rawUrl: "./web/shared/six-eleven.json" },
   ...["workflow", "messages", "fragments"].map(name => ({
     id: "pretty-" + name, name: "Pretty / " + name, rawUrl: "./web/pretty/" + name + ".json"
   })),

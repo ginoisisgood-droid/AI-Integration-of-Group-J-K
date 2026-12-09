@@ -1,24 +1,40 @@
-# J/K 循序圖系統整合
+# J/K Sequence Diagram Editor｜互動式 UML 循序圖編輯器
 
-以 K 組的課堂 client 為入口，把 Pretty Sequence Diagrams 的 Process Algebra 範例接到同一個互動式 UML 編輯器。選一張圖，就能拖曳 lifeline 和 message、編輯 ignore / consider 清單、儲存版面與匯出 SVG。
+一個訂單請求從瀏覽器送出後，哪個服務先驗證身分？查詢失敗時，哪一段會重試？在 **Pretty / workflow** 範例中，每條直線代表一位參與者，每支箭頭代表一次訊息傳遞，沿著圖從上往下就能追蹤整個請求。
 
-## 在自己的電腦開啟
+這是 J/K 的 Sequence Diagram 整合專案。它把 Pretty Sequence Diagrams 的 Process Algebra 輸入接進 K 組的課堂 client，讓同一張圖可以自動排列、拖曳編輯、存成 JSON，並匯出成 SVG。
 
-在含有 `index.html` 的專案目錄執行以下指令。Node.js 22 或更新版即可，沒有 npm 安裝步驟。
+## 第一次從 GitHub 開啟
 
-```powershell
-node serve.mjs
-```
+需要 VS Code、Git 和 Node.js 22 或更新版。這個專案使用原生 JavaScript modules，下載後即可啟動。
 
-開啟 [本機編輯器](http://127.0.0.1:8000/)。保留 terminal 即可繼續使用，按 Ctrl+C 關閉。
+1. 在 VS Code 按 **Ctrl + Shift + P**，輸入 **Git: Clone**，貼上 `https://github.com/ginoisisgood-droid/AI-Integration-of-Group-J-K.git`。選好存放位置，下載完成後按 **Open**。已下載的人可以直接用 **File → Open Folder** 開啟專案。
+2. 確認左側 Explorer 同一層看得到 `index.html` 和 `serve.mjs`。點上方 **Terminal → New Terminal**，在下方終端機輸入：
 
-## 示範給組員看
+   ```powershell
+   node serve.mjs
+   ```
 
-1. 從左上角選 **Pretty / workflow**。這份上游範例有五位參與者、十三次訊息出現，以及巢狀的驗證和重試流程。選 **Pretty / messages** 可檢查 found、lost、create 與 destroy 的表示法。
-2. 選 **六條 lifelines 驗收圖**，初始順序為 `A B F E C D`。把 A 拖到 D 右邊，觀察原本 A 和 B 之間的箭頭。拖其中一條箭頭的線或文字，兩者會一起上下移動。
-3. 在畫布按右鍵選 **Draw ignore block** 或 **Draw consider block**。用左鍵從任一角拖到對角，再點方框標籤編輯 interaction ID。也可以點原本圖上的 ignore / consider。編輯清單時可數到全部十一支箭頭。
-4. 點 **Save Layout** 再重新整理。瀏覽器會還原上一張已開啟且有存檔的圖。**Export JSON** 可把版面傳給組員，對方按 **Import JSON** 即可接著編輯。**Export SVG** 產生可放進報告的向量圖。localStorage 依瀏覽器與網站 origin 分開。
-5. 用 **Import JSON** 開啟 `web/pretty/fragments.json` 可驗證同一個 interaction 在不同 operand 中出現多次。匯入後的 **Revert Opened Layout** 回到本次開啟或最近儲存的版面。
+3. 保持終端機開著。看到 `Sequence diagram editor: http://127.0.0.1:8000/` 後，按住 **Ctrl** 點網址，或將它貼到 Chrome 網址列。畫面頂端會出現 **UML Sequence Diagram Editor**。
+4. 點標題旁目前顯示 **1. Auto-Ordering Sample (Default)** 的下拉選單，選 **Pretty / workflow**。畫布會出現五位參與者、十三支訊息箭頭，以及含有重試條件的 loop 框。這就是整合後的執行結果。
+
+如果終端機顯示找不到 `serve.mjs`，請回到第 2 步確認開啟的資料夾。如果顯示 `EADDRINUSE`，可改執行 `node serve.mjs 8001` 並開啟它印出的新網址。看完可在終端機按 **Ctrl + C** 停止。
+
+## 選哪張圖來示範？
+
+| 編輯器選單 | 可以觀察什麼 |
+| --- | --- |
+| **Pretty / workflow** | 跟著訂單請求看驗證、資料庫重試與不同回應分支。 |
+| **Pretty / messages** | 比較建立物件、銷毀物件與不同方向的訊息箭頭。 |
+| **Pretty / fragments** | 查看 operand、巢狀框，以及同一互動在不同位置出現的情形。 |
+| **4. Six-Lifeline Editing Demo** | 用固定的六條 lifelines、十一支箭頭驗證拖曳、清單和存檔。 |
+
+## 用一張圖驗證編輯結果
+
+1. 選 **4. Six-Lifeline Editing Demo**，初始順序為 `A B F E C D`。把 A 拖到 D 右邊，觀察原本 A 和 B 之間的箭頭。拖其中一條箭頭的線或文字，兩者會一起上下移動。
+2. 在畫布按右鍵選 **Draw ignore block** 或 **Draw consider block**。用左鍵從任一角拖到對角，再點方框標籤編輯 interaction ID。也可以點原本圖上的 ignore / consider。編輯清單時可數到全部十一支箭頭。
+3. 點 **Save Layout** 再重新整理。瀏覽器會還原上一張已開啟且有存檔的圖。**Export JSON** 可把版面傳給組員，對方按 **Import JSON** 即可接著編輯。**Export SVG** 產生可放進報告的向量圖。localStorage 依瀏覽器與網站 origin 分開。
+4. 用 **Import JSON** 開啟 `web/pretty/fragments.json` 可驗證同一個 interaction 在不同 operand 中出現多次。匯入後的 **Revert Opened Layout** 回到本次開啟或最近儲存的版面。
 
 ## 資料怎麼流動
 

@@ -1,0 +1,57 @@
+{
+  "diagramId": "pretty-fragments",
+  "algebra": "((i1 seq i2 . C) par (i3 . C)) >> (opt[cacheMiss]: i1 . C) >> (break[dbTimeout]: i2 . C) >> (assert[rowsAvailable]: i3 . C) >> (neg: i1 . C) >> (critical: i2 . C) >> (ignore[i1,i2]: i3 . C) >> (consider[i3]: i3 . C) >> (loop(2,5)[hasNextPage]: i2 . C) >> (ref Audit)",
+  "model": {
+    "title": "Combined-fragment notation",
+    "participants": [
+      {
+        "id": "a",
+        "label": "ui : WebClient",
+        "x": 180
+      },
+      {
+        "id": "b",
+        "label": "api : JobController",
+        "x": 510
+      },
+      {
+        "id": "c",
+        "label": "db : PostgreSQL",
+        "x": 840
+      }
+    ],
+    "interactions": {
+      "i1": {
+        "from": "a",
+        "to": "b",
+        "type": "sync",
+        "label": "GET /api/jobs",
+        "operation": "listJobs"
+      },
+      "i2": {
+        "from": "b",
+        "to": "c",
+        "type": "async",
+        "label": "fetchJobs(userId)",
+        "operation": "fetchJobs"
+      },
+      "i3": {
+        "from": "c",
+        "to": "b",
+        "type": "signal",
+        "label": "JobsLoaded(rows)",
+        "operation": "JobsLoaded"
+      }
+    },
+    "references": {
+      "Audit": {
+        "participants": [
+          "a",
+          "b",
+          "c"
+        ],
+        "label": "PersistAuditEvent"
+      }
+    }
+  }
+}

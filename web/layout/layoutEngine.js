@@ -1,3 +1,4 @@
+import { encloseChildren } from "./nesting.js";
 import { DEFAULT_WEIGHTS, evaluateOrderingCost, extractFragmentLifelines } from "./cost.js";
 import { optimizeLifelineOrder } from "./ordering.js";
 
@@ -29,13 +30,6 @@ function normalizeLifelines(rawLifelines = []) {
   );
 }
 
-function isProperSuperset(supersetIds, subsetIds) {
-  if (supersetIds.size <= subsetIds.size || subsetIds.size === 0) return false;
-  for (const id of subsetIds) {
-    if (!supersetIds.has(id)) return false;
-  }
-  return true;
-}
 
 /**
  * Computes initial coordinates for lifelines, messages, and combined fragments
@@ -124,7 +118,6 @@ export function computeInitialLayout(rawDiagram, userConfig = {}) {
   });
 
   // 4. Compute initial bounding boxes for combined fragments
-  const msgSetByFragIndex = rawFragments.map((frag) => new Set(frag.messageIds || []));
 
   const boxByFragIndex = rawFragments.map((frag) => {
     const participantIds = extractFragmentLifelines(frag, messageById);
@@ -166,27 +159,6 @@ export function computeInitialLayout(rawDiagram, userConfig = {}) {
     };
   });
 
-  // 5. Expand outer boxes around nested inner boxes (bottom-up by message count)
-  const indicesBySize = rawFragments
-    .map((_, idx) => idx)
-    .sort((a, b) => msgSetByFragIndex[a].size - msgSetByFragIndex[b].size);
-
-  for (const outerIdx of indicesBySize) {
-    const outerMsgs = msgSetByFragIndex[outerIdx];
-    const outerBox = boxByFragIndex[outerIdx];
-    for (const innerIdx of indicesBySize) {
-      if (outerIdx === innerIdx) continue;
-      const innerMsgs = msgSetByFragIndex[innerIdx];
-      if (isProperSuperset(outerMsgs, innerMsgs)) {
-        const innerBox = boxByFragIndex[innerIdx];
-        outerBox.left = Math.min(outerBox.left, innerBox.left - config.nestedStep);
-        outerBox.top = Math.min(outerBox.top, innerBox.top - config.nestedStep);
-        outerBox.right = Math.max(outerBox.right, innerBox.right + config.nestedStep);
-        outerBox.bottom = Math.max(outerBox.bottom, innerBox.bottom + config.nestedStep);
-      }
-    }
-  }
-
   const fragments = rawFragments.map((frag, idx) => {
     const box = boxByFragIndex[idx];
     const width = box.right - box.left;
@@ -223,6 +195,7 @@ export function computeInitialLayout(rawDiagram, userConfig = {}) {
 
     return {
       id: frag.id,
+      ...(Object.hasOwn(frag, "parentId") ? { parentId: frag.parentId } : {}),
       type: frag.type,
       origin: frag.origin || "generated",
       x: box.left,
@@ -241,6 +214,8 @@ export function computeInitialLayout(rawDiagram, userConfig = {}) {
       ...(dividers ? { dividers } : {}),
     };
   });
+
+  encloseChildren(fragments, config.nestedStep);
 
   // 6. Optional UML Interaction References (`ref`)
   const rawReferences = Array.isArray(rawDiagram?.references) ? rawDiagram.references : [];

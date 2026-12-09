@@ -1,0 +1,118 @@
+{
+  "diagramId": "pretty-messages",
+  "algebra": "i1 . i2 . i3 . i4 . i5 . i6 . i7 . i8 . i9 . i10 . C",
+  "model": {
+    "title": "Message notation and lifetimes",
+    "participants": [
+      {
+        "id": "a",
+        "label": "ui : WebClient",
+        "x": 160
+      },
+      {
+        "id": "b",
+        "label": "api : JobController",
+        "x": 470
+      },
+      {
+        "id": "c",
+        "label": "job : ExportWorker",
+        "x": 780
+      }
+    ],
+    "interactions": {
+      "i1": {
+        "from": null,
+        "to": "a",
+        "type": "found",
+        "label": "onExportClick()"
+      },
+      "i2": {
+        "from": "a",
+        "to": "b",
+        "type": "sync",
+        "label": "POST /api/exports"
+      },
+      "i3": {
+        "from": "b",
+        "to": "b",
+        "type": "sync",
+        "label": "validateJobSpec()"
+      },
+      "i4": {
+        "from": "b",
+        "to": "c",
+        "type": "create",
+        "label": "«create»"
+      },
+      "i5": {
+        "from": "b",
+        "to": "c",
+        "type": "async",
+        "label": "runExport(jobId)"
+      },
+      "i6": {
+        "from": "c",
+        "to": "b",
+        "type": "signal",
+        "label": "ExportCompleted(jobId)"
+      },
+      "i7": {
+        "from": "b",
+        "to": "c",
+        "type": "delete",
+        "label": "«destroy»"
+      },
+      "i8": {
+        "from": "b",
+        "to": "a",
+        "type": "reply",
+        "label": "201 Created {jobId}"
+      },
+      "i9": {
+        "from": "a",
+        "to": null,
+        "type": "lost",
+        "label": "emitMetric()"
+      },
+      "i10": {
+        "from": "a",
+        "to": "a",
+        "type": "async",
+        "label": "invalidateCache()"
+      }
+    },
+    "activations": [
+      {
+        "participant": "b",
+        "start": 2,
+        "end": 8
+      },
+      {
+        "participant": "b",
+        "start": 3,
+        "end": 3,
+        "depth": 1
+      },
+      {
+        "participant": "c",
+        "start": 5,
+        "end": 6
+      }
+    ],
+    "notes": [
+      {
+        "x": 555,
+        "y": 680,
+        "text": "Worker lifetime ends\nat destruction."
+      }
+    ],
+    "constraints": [
+      {
+        "x": 475,
+        "y": 780,
+        "text": "request complete"
+      }
+    ]
+  }
+}

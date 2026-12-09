@@ -1,3 +1,5 @@
+import { prettyToRaw } from "../pretty/adapter.js";
+
 /**
  * Persistence manager for saving, restoring, exporting, and importing
  * sequence diagram layouts without overwriting user edits with auto-layout.
@@ -172,6 +174,10 @@ export function parseImportedJson(jsonText, computeFn) {
 
   if (isValidLayoutModel(parsed)) {
     return { model: parsed, source: "imported-layout" };
+  }
+
+  if (typeof parsed?.algebra === "string" && parsed.model) {
+    return { model: computeFn(prettyToRaw(parsed)), source: "imported-pretty" };
   }
 
   if (isRawDiagram(parsed)) {

@@ -1,3 +1,6 @@
+import { encloseChildren } from "../layout/nesting.js";
+import { extractFragmentLifelines } from "../layout/cost.js";
+
 /**
  * Pure, DOM-free state transformations for the interactive sequence diagram editor.
  * Every operation returns a deep-cloned LayoutModel without mutating its input.
@@ -23,18 +26,6 @@ function clamp(value, min) {
   return value < min ? min : value;
 }
 
-function getFragmentParticipants(frag, messageById) {
-  const ids = new Set();
-  if (Array.isArray(frag.messageIds)) {
-    for (const msgId of frag.messageIds) {
-      const msg = messageById.get(msgId);
-      if (!msg) continue;
-      if (msg.sender) ids.add(msg.sender);
-      if (msg.receiver) ids.add(msg.receiver);
-    }
-  }
-  return ids;
-}
 
 /**
  * Moves a lifeline horizontally, re-sorts lifelines by x, and adjusts
@@ -59,7 +50,7 @@ export function moveLifeline(model, lifelineId, newX) {
 
   for (const frag of next.fragments) {
     if (frag.origin !== "generated") continue;
-    const participants = getFragmentParticipants(frag, messageById);
+    const participants = extractFragmentLifelines(frag, messageById);
     if (!participants.has(lifelineId)) continue;
 
     const xs = [];
@@ -88,6 +79,7 @@ export function moveLifeline(model, lifelineId, newX) {
     }
   }
 
+  encloseChildren(next.fragments);
   return next;
 }
 
@@ -140,6 +132,7 @@ export function moveMessage(model, messageId, newY) {
     }
   }
 
+  encloseChildren(next.fragments);
   return next;
 }
 

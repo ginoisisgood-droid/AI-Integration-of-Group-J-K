@@ -2,6 +2,8 @@ import { computeInitialLayout } from "./layout/layoutEngine.js";
 import { mountEditor } from "./editor/svgEditor.js";
 import {
   deleteSavedLayout,
+  listSavedDiagramIds,
+  loadLayout,
   loadOrComputeLayout,
   parseImportedJson,
   saveLayout,
@@ -9,6 +11,11 @@ import {
 } from "./persistence/storage.js";
 import { BUILTIN_DEMOS } from "./shared/demos.js";
 
+import { prettyToRaw } from "./pretty/adapter.js";
+
+const activeKey = "dsd:active-diagram";
+let openVersion = 0;
+let openedModel = null;
 const canvasEl = document.getElementById("diagram-canvas");
 const statusEl = document.getElementById("status-text");
 const demoSelect = document.getElementById("select-demo");
@@ -40,16 +47,26 @@ async function resolveDemoRaw(demo) {
   if (!res.ok) {
     throw new Error(`Failed to load ${demo.rawUrl} (${res.status})`);
   }
-  const data = await res.json();
+  const input = await res.json();
+  const data = typeof input.algebra === "string" ? prettyToRaw(input) : input;
   rawCache.set(demo.id, data);
   return JSON.parse(JSON.stringify(data));
 }
 
 async function loadDemoById(demoId) {
-  const demo = BUILTIN_DEMOS.find((d) => d.id === demoId) || BUILTIN_DEMOS[0];
-  currentRaw = await resolveDemoRaw(demo);
-
-  const { model, source } = loadOrComputeLayout(currentRaw, computeInitialLayout);
+  const version = ++openVersion;
+  const demo = BUILTIN_DEMOS.find(d => d.id === demoId);
+  const saved = loadLayout(demoId);
+  const raw = demo && !saved?.imported ? await resolveDemoRaw(demo) : null;
+  if (version !== openVersion) return;
+  if (!saved && !raw) throw new Error("Saved diagram unavailable: " + demoId);
+  const { model, source } = saved ? { model: saved, source: "saved" } :
+    loadOrComputeLayout(raw, computeInitialLayout);
+  currentRaw = raw;
+  openedModel = structuredClone(model);
+  resetBtn.textContent = raw ? "Reset Auto Layout" : "Revert Opened Layout";
+  demoSelect.value = demoId;
+  localStorage.setItem(activeKey, demoId);
 
   if (!editor) {
     editor = mountEditor(canvasEl, model, {
@@ -79,7 +96,9 @@ async function loadDemoById(demoId) {
 function populateDemoSelect() {
   if (!demoSelect) return;
   demoSelect.innerHTML = "";
-  for (const demo of BUILTIN_DEMOS) {
+  const ids = new Set(BUILTIN_DEMOS.map(d => d.id));
+  const custom = listSavedDiagramIds().filter(id => !ids.has(id) && loadLayout(id));
+  for (const demo of [...BUILTIN_DEMOS, ...custom.map(id => ({id, name: id}))]) {
     const opt = document.createElement("option");
     opt.value = demo.id;
     opt.textContent = demo.name;
@@ -89,7 +108,9 @@ function populateDemoSelect() {
 
 async function init() {
   populateDemoSelect();
-  await loadDemoById(BUILTIN_DEMOS[0].id);
+  const active = localStorage.getItem(activeKey);
+  const known = [...demoSelect.options].some(option => option.value === active);
+  await loadDemoById(known ? active : BUILTIN_DEMOS[0].id);
 }
 
 demoSelect?.addEventListener("change", () => {
@@ -117,14 +138,26 @@ addRefBtn?.addEventListener("click", () => {
 saveBtn.addEventListener("click", () => {
   if (!editor) return;
   const saved = saveLayout(editor.getModel());
+  localStorage.setItem(activeKey, saved.diagramId);
+  populateDemoSelect();
+  demoSelect.value = saved.diagramId;
+  openedModel = structuredClone(saved);
   setStatus(`Saved "${saved.diagramId}" at ${new Date(saved.savedAt).toLocaleTimeString()}`, false);
 });
 
 resetBtn.addEventListener("click", () => {
-  if (!editor || !currentRaw) return;
+  if (!editor) return;
+  if (!currentRaw) {
+    editor.setModel(structuredClone(openedModel));
+    const saved = loadLayout(openedModel.diagramId);
+    const dirty = !saved || serializeLayout(saved) !== serializeLayout(openedModel);
+    setStatus("Reverted to opened layout", dirty);
+    return;
+  }
   deleteSavedLayout(currentRaw.diagramId);
   const fresh = computeInitialLayout(currentRaw);
   editor.setModel(fresh);
+  openedModel = structuredClone(fresh);
   setStatus(`Reset "${fresh.diagramId}" to automatic layout`, false);
 });
 
@@ -158,11 +191,23 @@ exportBtn.addEventListener("click", () => {
 importInput.addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
   if (!file || !editor) return;
+  const version = ++openVersion;
   try {
     const text = await file.text();
+    if (version !== openVersion) return;
     const { model, source } = parseImportedJson(text, computeInitialLayout);
+    model.imported = true;
     editor.setModel(model);
+    currentRaw = null;
+    openedModel = structuredClone(model);
+    resetBtn.textContent = "Revert Opened Layout";
+    populateDemoSelect();
+    if (![...demoSelect.options].some(opt => opt.value === model.diagramId)) {
+      demoSelect.add(new Option(model.diagramId, model.diagramId));
+    }
+    demoSelect.value = model.diagramId;
     setStatus(
+      source === "imported-pretty" ? "Imported Pretty diagram " + model.diagramId :
       source === "imported-layout"
         ? `Imported saved layout "${model.diagramId}" (not yet saved to browser storage)`
         : `Imported raw diagram "${model.diagramId}" with auto layout`,

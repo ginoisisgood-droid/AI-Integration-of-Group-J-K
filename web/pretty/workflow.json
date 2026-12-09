@@ -1,0 +1,145 @@
+{
+  "diagramId": "pretty-workflow",
+  "algebra": "i1 . i2 . i3 . (\n  (i4 . i5 . (\n    (loop(1,3)[attempt < 3 && retryable]: i6 . i7 . i8 . C)\n    >> ((i9 . i10 . C) alt [queryOk, else] (i11 . i12 . C))\n  )) alt [tokenValid, else] (i13 . C)\n)",
+  "model": {
+    "title": "GET /api/orders - authentication and database retry",
+    "fragmentSpans": [
+      null,
+      null,
+      {
+        "x": 940,
+        "right": 1690
+      },
+      null
+    ],
+    "participants": [
+      {
+        "id": "ui",
+        "label": "ui : WebClient",
+        "x": 175
+      },
+      {
+        "id": "gateway",
+        "label": "gateway : API Gateway",
+        "x": 515
+      },
+      {
+        "id": "auth",
+        "label": "auth : Auth Service",
+        "x": 850
+      },
+      {
+        "id": "controller",
+        "label": "orders : OrderController",
+        "x": 1200
+      },
+      {
+        "id": "db",
+        "label": "db : PostgreSQL",
+        "x": 1580
+      }
+    ],
+    "interactions": {
+      "i1": {
+        "from": "ui",
+        "to": "gateway",
+        "type": "sync",
+        "label": "GET /api/orders (Bearer JWT)"
+      },
+      "i2": {
+        "from": "gateway",
+        "to": "auth",
+        "type": "sync",
+        "label": "verifyJwt(token)"
+      },
+      "i3": {
+        "from": "auth",
+        "to": "gateway",
+        "type": "reply",
+        "label": "{valid, subject}"
+      },
+      "i4": {
+        "from": "gateway",
+        "to": "controller",
+        "type": "sync",
+        "label": "listOrders(subject)"
+      },
+      "i5": {
+        "from": "controller",
+        "to": "controller",
+        "type": "sync",
+        "label": "initRetry(attempt=0, retryable=true)"
+      },
+      "i6": {
+        "from": "controller",
+        "to": "db",
+        "type": "sync",
+        "label": "SELECT id,status FROM orders WHERE user_id=$1"
+      },
+      "i7": {
+        "from": "db",
+        "to": "controller",
+        "type": "reply",
+        "label": "{rows} | {sqlState}"
+      },
+      "i8": {
+        "from": "controller",
+        "to": "controller",
+        "type": "sync",
+        "label": "updateRetryState(result)"
+      },
+      "i9": {
+        "from": "controller",
+        "to": "gateway",
+        "type": "reply",
+        "label": "200 OK {orders: rows}"
+      },
+      "i10": {
+        "from": "gateway",
+        "to": "ui",
+        "type": "reply",
+        "label": "200 OK {orders: rows}"
+      },
+      "i11": {
+        "from": "controller",
+        "to": "gateway",
+        "type": "reply",
+        "label": "503 Service Unavailable"
+      },
+      "i12": {
+        "from": "gateway",
+        "to": "ui",
+        "type": "reply",
+        "label": "503 {error: \"db_unavailable\"}"
+      },
+      "i13": {
+        "from": "gateway",
+        "to": "ui",
+        "type": "reply",
+        "label": "401 Unauthorized {error: \"invalid_token\"}"
+      }
+    },
+    "activations": [
+      {
+        "participant": "gateway",
+        "start": 1,
+        "end": 3
+      },
+      {
+        "participant": "auth",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "participant": "controller",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "participant": "db",
+        "start": 6,
+        "end": 7
+      }
+    ]
+  }
+}

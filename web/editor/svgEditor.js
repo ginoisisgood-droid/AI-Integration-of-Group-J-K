@@ -89,11 +89,7 @@ export function mountEditor(containerEl, initialModel, options = {}) {
   const elementModal = createElementModal(containerEl);
 
   function getSvgPoint(clientX, clientY) {
-    const rect = svg.getBoundingClientRect();
-    return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
-    };
+    return new DOMPoint(clientX, clientY).matrixTransform(svg.getScreenCTM().inverse());
   }
 
   function updateState(nextState, emit = true) {

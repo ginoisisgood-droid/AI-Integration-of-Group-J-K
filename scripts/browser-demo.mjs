@@ -256,14 +256,44 @@ test('Three workspaces and editable J/K checkout in the unified host', async t =
     el.value=[...el.options].find(o=>o.textContent.includes('Six-Lifeline')).value;
     el.dispatchEvent(new Event('change',{bubbles:true}));
   });
+  const data = JSON.parse(await readFile(new URL('../src/sequence/shared/six-eleven.json', import.meta.url)));
+  const geometry = () => driver.evaluate(() => {
+    const attr = (el, key) => Number(el.getAttribute(key));
+    const entries = (selector, read) => Object.fromEntries([...document.querySelectorAll('.sequence-workspace '+selector)].map(g => [g.dataset.id, read(g)]));
+    return {
+      columns: entries('.dsd-lifeline', g => attr(g.querySelector('line'),'x1')),
+      arrows: entries('.dsd-message', g => ['x1','x2','y1'].map(k=>attr(g.querySelector('.dsd-message-hit'),k))),
+      frames: entries('.dsd-fragment', g => ['x','y','width','height'].map(k=>attr(g.querySelector('.dsd-fragment-rect'),k))),
+    };
+  });
+  const a = await driver.elementCenter('.dsd-lifeline[data-id="A"] .dsd-lifeline-box');
+  const b = await driver.elementCenter('.dsd-lifeline[data-id="B"] .dsd-lifeline-box');
+  await driver.drag(a,{x:b.x+55,y:a.y});
+  let state = await geometry();
+  assert.ok(state.columns.A > state.columns.B);
+  for (const m of data.messages) assert.deepEqual(state.arrows[m.id].slice(0,2),[state.columns[m.sender],state.columns[m.receiver]]);
+  const innerLine = await driver.elementCenter('.dsd-message[data-id="occ8"] .dsd-message-line');
+  const oldY = state.arrows.occ8[2];
+  await driver.drag(innerLine,{x:innerLine.x,y:innerLine.y+190});
+  state = await geometry();
+  assert.ok(state.arrows.occ8[2] > oldY+100);
+  const inside = ([x,y,w,h], px,py) => px>=x && px<=x+w && py>=y && py<=y+h;
+  for (const f of data.fragments) for (const id of f.messageIds) {
+    const [start,end,y] = state.arrows[id];
+    assert.ok(inside(state.frames[f.id],start,y) && inside(state.frames[f.id],end,y),f.id+' / '+id);
+  }
+  const [x,y0,w,h] = state.frames['f-consider'];
+  assert.ok(inside(state.frames['f-par'],x,y0) && inside(state.frames['f-par'],x+w,y0+h));
   const selector='.sequence-workspace .dsd-message[data-id="occ5"] .dsd-message-line';
   const y=()=>driver.evaluate(s=>Number(document.querySelector(s).getAttribute('y1')),selector);
   const initial=await y();
   const p=await driver.elementCenter(selector);
   await driver.drag(p,{x:p.x,y:p.y+20});
   const moved=await y();
+  const beforeSave=await geometry();
   assert.notEqual(moved,initial);
-  await driver.evaluate(()=>[...document.querySelectorAll('.sequence-workspace button')].find(b=>b.textContent.includes('Save Layout')).click());
+  await driver.evaluate(()=>[...document.querySelectorAll('.sequence-workspace button')].find(b=>b.textContent.includes('Save to Browser')).click());
   await driver.evaluate(()=>[...document.querySelectorAll('.sequence-workspace button')].find(b=>b.textContent.includes('Load Preset')).click());
-  assert.equal(await y(),moved);
+  assert.deepEqual(await geometry(),beforeSave);
 });
+

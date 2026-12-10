@@ -43,10 +43,10 @@ export function Toolbar(props: ToolbarProps) {
         <FileButton label="Import External JSON" onFile={props.onImportExternal} />
       </div>
       <div className="toolbar-group">
-        <button type="button" onClick={props.onSave} disabled={!props.hasDocument}>
+        <button type="button" data-save-json onClick={props.onSave} disabled={!props.hasDocument}>
           Save JSON
         </button>
-        <FileButton label="Load Saved JSON" onFile={props.onLoadSaved} />
+        <FileButton label="Open JSON" onFile={props.onLoadSaved} />
         <button type="button" onClick={props.onExportSvg} disabled={!props.hasDocument}>
           Export SVG
         </button>
@@ -102,3 +102,4 @@ export function Toolbar(props: ToolbarProps) {
     </nav>
   );
 }
+

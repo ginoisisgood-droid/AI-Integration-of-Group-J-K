@@ -67,16 +67,16 @@ export function ActivityWorkspace({ isActive = true }: ActivityWorkspaceProps = 
         </div>
 
         <div className="toolbar-group">
-          <button type="button" data-action="save" className="btn-accent" title="儲存 (Ctrl+S)">
-            Save Layout
+          <button type="button" data-action="save" className="btn-accent" title="儲存至瀏覽器">
+            Save to Browser
           </button>
           <button type="button" data-action="open" title="開啟已儲存的圖">
-            開啟存檔
+            開啟瀏覽器存檔
           </button>
           <button type="button" data-action="import" title="匯入 JSON（有座標則還原，無座標則自動排版）">
-            Import JSON
+            Open JSON
           </button>
-          <button type="button" data-action="export-json" title="下載 JSON">
+          <button type="button" data-save-json data-action="export-json" title="下載 JSON">
             Save JSON
           </button>
           <button type="button" data-action="export-svg" title="下載 SVG 圖片">
@@ -163,7 +163,7 @@ export function ActivityWorkspace({ isActive = true }: ActivityWorkspaceProps = 
               <li>點選<b>連線</b>後拖曳方形把手移動路徑</li>
               <li>從節點下方<b>圓點</b>拖到另一節點新增連線</li>
               <li>泳道空白處<b>雙擊</b>新增節點；雙擊節點編輯文字</li>
-              <li>Ctrl+S 儲存、Ctrl+Z 復原、Delete 刪除</li>
+              <li>Ctrl+S 下載 JSON、Ctrl+Z 復原、Delete 刪除</li>
             </ul>
           </section>
         </aside>
@@ -174,7 +174,7 @@ export function ActivityWorkspace({ isActive = true }: ActivityWorkspaceProps = 
           {loadError ? `載入失敗：${loadError}` : ready ? '活動圖編輯器已就緒' : '載入活動圖引擎中…'}
         </span>
         <span className="mode-hint">
-          拖曳節點與泳道 · 雙擊泳道新增節點 · 滾輪縮放 · Ctrl+S 儲存 · Ctrl+Z 復原
+          拖曳節點與泳道 · 雙擊泳道新增節點 · 滾輪縮放 · Ctrl+S 下載 JSON · Ctrl+Z 復原
         </span>
       </footer>
 
@@ -222,3 +222,4 @@ export function ActivityWorkspace({ isActive = true }: ActivityWorkspaceProps = 
     </div>
   );
 }
+

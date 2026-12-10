@@ -52,7 +52,7 @@ export function SequenceWorkspace({ isActive = true }: SequenceWorkspaceProps = 
         onChange(nextModel) {
           setModelSummary(nextModel);
           setIsDirty(true);
-          setStatus({ text: '有未儲存的修改（點擊 Save Layout 儲存至瀏覽器）', isError: false });
+          setStatus({ text: '有未儲存的修改（點擊 Save to Browser 儲存至瀏覽器）', isError: false });
         },
       });
     }
@@ -164,7 +164,7 @@ export function SequenceWorkspace({ isActive = true }: SequenceWorkspaceProps = 
           <button type="button" onClick={() => openPresetByIndex(selectedPreset)}>
             Load Preset
           </button>
-          <FileButton label="Import JSON" onFile={handleImportFile} />
+          <FileButton label="Open JSON" onFile={handleImportFile} />
         </div>
 
         <div className="toolbar-group">
@@ -173,9 +173,9 @@ export function SequenceWorkspace({ isActive = true }: SequenceWorkspaceProps = 
             className={isDirty ? 'btn-accent-dirty' : 'btn-accent'}
             onClick={handleSaveBrowser}
           >
-            Save Layout
+            Save to Browser
           </button>
-          <button type="button" onClick={handleExportJson}>
+          <button type="button" data-save-json onClick={handleExportJson}>
             Save JSON
           </button>
           <button type="button" onClick={handleExportSvg}>
@@ -274,3 +274,5 @@ export function SequenceWorkspace({ isActive = true }: SequenceWorkspaceProps = 
     </div>
   );
 }
+
+

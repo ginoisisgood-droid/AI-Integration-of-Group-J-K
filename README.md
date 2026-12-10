@@ -17,9 +17,11 @@ npm.cmd run dev
 | --- | --- |
 | 初始排列 | 六條生命線排成 A B F E C D。將 A 拉過 B，原訊息仍連到 A。 |
 | 訊息與框 | 上下拉動一條箭頭，標籤隨箭頭移動。子框和成員訊息由外層生成框包住。 |
-| 存檔 | 點 Save Layout，再點 Load Preset，確認剛才的位置獲得還原。Export JSON / Import JSON 可跨電腦交換。 |
+| 存檔 | 點 Save to Browser，再點 Load Preset，確認剛才的位置獲得還原。Save JSON / Open JSON 可跨電腦交換。 |
 | 跨圖切換 | 依序點 State Machine Diagram、Activity Diagram、Sequence Diagram。切回 Sequence 後繼續編輯原圖。 |
 | UML 外觀 | 選 UML 2.5.1 Full Showcase，比較同步、非同步、reply、found、lost、create、destroy、self，以及 operand 分隔線和 ref。 |
+
+三個分頁可用 **Open JSON** 開啟該類型的存檔，用 **Save JSON** 或 **Ctrl+S** 下載目前分頁的 JSON。Sequence 和 Activity 另有 **Save to Browser**。
 
 ## J/K 整合與驗收紀錄
 
@@ -185,4 +187,5 @@ groupctl status
 ## 驗證與授權狀態
 
 本專案已在 `main` 分支通過全量自動化檢核（`tsc --noEmit` 0 錯誤、`vitest run` 18 檔 206/206 測試全通過、`vite build` 成功）。團隊協作紀錄與正式結案報告存放於 `.group/final/`。
+
 

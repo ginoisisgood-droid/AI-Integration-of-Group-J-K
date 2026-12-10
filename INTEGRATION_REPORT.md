@@ -22,3 +22,9 @@ Following the assignment specification, this unified application is built on **G
 1. **Unified Process-Algebra Bridge**: Activity Diagram already includes a Process Algebra dialog (`PrettyAD.parser`), whereas State Machine and Sequence currently import their own JSON schemas (`RawDiagram` / `StateMachineDocument`). Connecting a single shared Process-Algebra AST importer to generate all three diagrams simultaneously is the next natural step.
 2. **Unified Storage Backend**: Sequence and Activity currently persist to browser `localStorage` (with JSON export/import), while State Machine uses JSON file save/load. Unifying all three behind a shared browser workspace store (with optional REST persistence) would make project-level saving seamless.
 3. **Full ES-Module Migration of Activity Engine**: Activity Diagram's PrettyAD and Sugiyama engines are loaded natively into the SPA via `src/activity/loadActivityEngine.ts` (zero iframes, scoped DOM & keyboard lifecycle). Converting those 16 classic UMD scripts into TypeScript/ES modules would allow tighter compile-time typing across all three engines.
+
+## Follow-up verification on the production build
+
+All three workspaces expose Open JSON and Save JSON. Ctrl+S (or Command+S) invokes the active workspace's JSON file download. Browser storage remains an additional option for Sequence and Activity. Each diagram retains its own schema.
+
+The Edge scenario reorders A past B, compares all eleven occurrence endpoints to the new participant coordinates, drags occ8 more than 100 SVG units, and checks every generated frame against its member endpoints and the par frame against both corners of its consider child. It also compares all measured columns, arrows and frame rectangles after saving and reloading the preset. This browser scenario is separate from the 209 Vitest tests. File download/reimport for all three formats and visual parity with every upstream static glyph still require separate checks.

@@ -28,7 +28,7 @@ npm.cmd run dev
 - 老師指定的 [J 組靜態 renderer](https://github.com/Remixfan0912/group_project/tree/29f137ee38ccb98a4be88d736ddc78c147b0b1c2) 提供 messageArrows.js 的實心與開口箭頭幾何。本版移植到共用 UML primitive，以 K 組的 SVG factory 建立節點，瀏覽器與匯出使用同一實作。
 - [K 組 dynamic editor](https://github.com/bruh0422/dynamic_sequence_diagrams) 提供初始排列、編輯模型、SVG 操作與存檔。本版把六線測例和巢狀框維護接入三圖主程式。
 - 三個原生 workspace 與上方分頁沿用[已公開的共同 Stage 2 分支](https://github.com/pigjack52/feat-stage2-unified-diagrams/tree/98f5bfe793f176c0b275b4ca8ae6d3ffce3abcd7)。Activity 與 State Machine 的既有實作歸原團隊。
-- 本機重跑 npm.cmd test，全數 209 項通過；npm.cmd run build 通過 TypeScript 檢查與 production build。啟動 dev server 後可用 node --test scripts/browser-demo.mjs 重跑 Edge/Chrome 示範，涵蓋三分頁 SVG、實際拖曳與儲存還原。可用 BROWSER_PATH 指定瀏覽器，STUDIO_URL 指定服務網址。
+- 本機重跑 npm.cmd test，全數 211 項通過；npm.cmd run build 通過 TypeScript 檢查與 production build。建置後可用 node --test scripts/browser-demo.mjs 重跑 Edge/Chrome 示範，涵蓋三分頁 SVG、實際拖曳、儲存還原，以及三種圖的 Ctrl+S 下載與 JSON 重開比對。可用 BROWSER_PATH 指定瀏覽器，STUDIO_URL 指定服務網址。
 - 待共同驗收：不同圖種仍使用各自的 JSON schema；尚未實作三圖共用的 Process Algebra 轉換與整個專案的單檔存檔。此版本未經其他兩組簽認或合併至共同遠端。參見 [Stage 2 整合報告](INTEGRATION_REPORT.md)。
 
 ---
@@ -187,5 +187,6 @@ groupctl status
 ## 驗證與授權狀態
 
 本專案已在 `main` 分支通過全量自動化檢核（`tsc --noEmit` 0 錯誤、`vitest run` 18 檔 206/206 測試全通過、`vite build` 成功）。團隊協作紀錄與正式結案報告存放於 `.group/final/`。
+
 
 

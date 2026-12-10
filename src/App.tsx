@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityWorkspace } from './ui/ActivityWorkspace';
 import { SequenceWorkspace } from './ui/SequenceWorkspace';
 import { StateMachineWorkspace } from './ui/StateMachineWorkspace';
@@ -15,8 +15,21 @@ const TABS: Array<{ id: DiagramKind; label: string; subtitle: string }> = [
 export function App() {
   const [activeTab, setActiveTab] = useState<DiagramKind>('state-machine');
 
+  const shell = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const saveActive = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 's') return;
+      const save = shell.current?.querySelector<HTMLButtonElement>('.workspace-slot:not([hidden]) [data-save-json]');
+      if (!save) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      save.click();
+    };
+    window.addEventListener('keydown', saveActive, true);
+    return () => window.removeEventListener('keydown', saveActive, true);
+  }, []);
   return (
-    <div className="app-shell">
+    <div className="app-shell" ref={shell}>
       <header className="app-header">
         <div className="app-brand">
           <h1>UML Behavioral Diagram Studio</h1>
@@ -53,3 +66,4 @@ export function App() {
     </div>
   );
 }
+

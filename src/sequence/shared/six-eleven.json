@@ -1,0 +1,165 @@
+{
+  "diagramId": "comparison-six-eleven",
+  "lifelines": [
+    {
+      "id": "A",
+      "label": "A"
+    },
+    {
+      "id": "B",
+      "label": "B"
+    },
+    {
+      "id": "C",
+      "label": "C"
+    },
+    {
+      "id": "D",
+      "label": "D"
+    },
+    {
+      "id": "E",
+      "label": "E"
+    },
+    {
+      "id": "F",
+      "label": "F"
+    }
+  ],
+  "messages": [
+    {
+      "id": "occ1",
+      "interaction": "i-ab",
+      "sender": "A",
+      "receiver": "B"
+    },
+    {
+      "id": "occ2",
+      "interaction": "i-cd",
+      "sender": "C",
+      "receiver": "D"
+    },
+    {
+      "id": "occ3",
+      "interaction": "i-ef",
+      "sender": "E",
+      "receiver": "F"
+    },
+    {
+      "id": "occ4",
+      "interaction": "i-bf",
+      "sender": "B",
+      "receiver": "F"
+    },
+    {
+      "id": "occ5",
+      "interaction": "i-ab",
+      "sender": "A",
+      "receiver": "B"
+    },
+    {
+      "id": "occ6",
+      "interaction": "i-bf",
+      "sender": "B",
+      "receiver": "F"
+    },
+    {
+      "id": "occ7",
+      "interaction": "i-ec",
+      "sender": "E",
+      "receiver": "C"
+    },
+    {
+      "id": "occ8",
+      "interaction": "i-cd",
+      "sender": "C",
+      "receiver": "D"
+    },
+    {
+      "id": "occ9",
+      "interaction": "i-dc",
+      "sender": "D",
+      "receiver": "C"
+    },
+    {
+      "id": "occ10",
+      "interaction": "i-ec",
+      "sender": "E",
+      "receiver": "C"
+    },
+    {
+      "id": "occ11",
+      "interaction": "i-cd",
+      "sender": "C",
+      "receiver": "D"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "f-ignore",
+      "type": "ignore",
+      "origin": "generated",
+      "lifelineIds": [
+        "A",
+        "B"
+      ],
+      "messageIds": [
+        "occ1"
+      ],
+      "interactions": [
+        "i-bf"
+      ]
+    },
+    {
+      "id": "f-alt",
+      "type": "alt",
+      "origin": "generated",
+      "lifelineIds": [
+        "A",
+        "B",
+        "F"
+      ],
+      "messageIds": [
+        "occ4",
+        "occ5",
+        "occ6"
+      ],
+      "interactions": []
+    },
+    {
+      "id": "f-par",
+      "type": "par",
+      "origin": "generated",
+      "lifelineIds": [
+        "C",
+        "D",
+        "E"
+      ],
+      "messageIds": [
+        "occ7",
+        "occ10",
+        "occ11",
+        "occ8",
+        "occ9"
+      ],
+      "interactions": []
+    },
+    {
+      "id": "f-consider",
+      "type": "consider",
+      "origin": "generated",
+      "lifelineIds": [
+        "C",
+        "D"
+      ],
+      "messageIds": [
+        "occ8",
+        "occ9"
+      ],
+      "interactions": [
+        "i-cd",
+        "i-dc"
+      ]
+    }
+  ]
+}

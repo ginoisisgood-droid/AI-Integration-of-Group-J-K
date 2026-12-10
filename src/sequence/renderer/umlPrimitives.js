@@ -239,28 +239,22 @@ export function drawPentagonTab(doc, { x, y, width, height = 24, notch = 10, fil
   });
 }
 
-export function drawArrowhead(group, doc, tipX, y, direction, filled) {
+// Adapted from Remixfan0912/group_project src/messageArrows.js (29f137e).
+export function drawArrowhead(group, doc, tipX, y, direction, filled = false) {
   const backX = tipX - direction * 11;
+
   if (filled) {
-    group.appendChild(
-      createSvgElement(doc, "polygon", {
-        points: `${tipX},${y} ${backX},${y - 5} ${backX},${y + 5}`,
-        fill: INK,
-        stroke: INK,
-        "stroke-width": 1,
-      })
-    );
+    group.appendChild(createSvgElement(doc, 'polygon', {
+      points: `${tipX},${y} ${backX},${y - 5} ${backX},${y + 5}`,
+      fill: '#111'
+    }));
   } else {
-    group.appendChild(
-      createSvgElement(doc, "polyline", {
-        points: `${backX},${y - 5} ${tipX},${y} ${backX},${y + 5}`,
-        fill: "none",
-        stroke: INK,
-        "stroke-width": 1.5,
-        "stroke-linecap": "round",
-        "stroke-linejoin": "round",
-      })
-    );
+    group.appendChild(createSvgElement(doc, 'polyline', {
+      points: `${backX},${y - 5} ${tipX},${y} ${backX},${y + 5}`,
+      fill: 'none',
+      stroke: '#111',
+      'stroke-width': 1.6
+    }));
   }
 }
 
@@ -960,3 +954,4 @@ export function getGatePosition(geometry, gate) {
       throw new Error(`Invalid gate side: ${gate?.side}`);
   }
 }
+

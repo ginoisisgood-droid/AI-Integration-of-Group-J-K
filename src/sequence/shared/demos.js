@@ -1,3 +1,4 @@
+import sixEleven from "./six-eleven.json";
 /**
  * Built-in RawDiagram presets demonstrating both:
  *  1. Original auto-ordering sample (sample-raw.json)
@@ -250,4 +251,5 @@ export const BUILTIN_DEMOS = [
       ],
     },
   },
+  { id: sixEleven.diagramId, name: 'Six-Lifeline Editing Demo', raw: sixEleven },
 ];

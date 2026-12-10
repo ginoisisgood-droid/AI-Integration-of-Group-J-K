@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "0.1.0-draft",
+  "id": "submachine-internal-demo",
+  "regions": [
+    {
+      "id": "root",
+      "vertices": [
+        { "id": "start", "kind": "pseudostate", "pseudostateKind": "initial" },
+        {
+          "id": "running",
+          "kind": "composite",
+          "displayName": "運轉 Operating",
+          "behaviors": { "entry": ["initialize()"], "exit": ["release()"], "invariant": "powerOn" },
+          "regions": [
+            {
+              "id": "control-region",
+              "vertices": [
+                { "id": "entry", "kind": "pseudostate", "pseudostateKind": "entryPoint" },
+                { "id": "control-start", "kind": "pseudostate", "pseudostateKind": "initial" },
+                {
+                  "id": "controller",
+                  "kind": "submachine",
+                  "displayName": "控制 Control",
+                  "submachine": { "id": "motor-controller-v1", "displayName": "Motor controller" },
+                  "behaviors": { "do": ["monitor()"], "defer": ["pause"] },
+                  "internalTransitions": [
+                    {
+                      "id": "sample",
+                      "triggers": ["sample(period)"],
+                      "guard": "資料有效 && ready",
+                      "effect": "record()",
+                      "sourceInteractionId": "sensor-sample"
+                    }
+                  ]
+                },
+                { "id": "exit", "kind": "pseudostate", "pseudostateKind": "exitPoint" }
+              ],
+              "transitions": [
+                { "id": "default-control", "sourceId": "control-start", "targetId": "controller" },
+                { "id": "entered-control", "sourceId": "entry", "targetId": "controller" },
+                { "id": "restart", "sourceId": "controller", "targetId": "controller", "triggers": ["restart"] },
+                { "id": "exit-control", "sourceId": "controller", "targetId": "exit", "triggers": ["stop"] }
+              ]
+            },
+            {
+              "id": "monitor-region",
+              "displayName": "監測 Monitoring",
+              "vertices": [
+                { "id": "monitor-start", "kind": "pseudostate", "pseudostateKind": "initial" },
+                { "id": "anonymous-monitor", "kind": "state" }
+              ],
+              "transitions": [
+                { "id": "monitor-begin", "sourceId": "monitor-start", "targetId": "anonymous-monitor" }
+              ]
+            }
+          ]
+        },
+        { "id": "done", "kind": "final" }
+      ],
+      "transitions": [
+        { "id": "begin", "sourceId": "start", "targetId": "entry" },
+        { "id": "shutdown", "sourceId": "exit", "targetId": "done" }
+      ]
+    }
+  ]
+}

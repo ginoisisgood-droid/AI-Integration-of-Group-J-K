@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T125659Z-M03-bdaea86f0e",
+  "event_type": "finding",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T12:56:59.559576Z",
+  "related_events": [
+    "E-20261207T121825Z-M03-1cd4d63a80"
+  ],
+  "summary": "Resolution recorded: Superseded by the re-review E-20261207T124619Z-M03-d2ce1ea05e of M02's fix C-M02-f9f63aad23, now integrated: the hidden entry point, the node resizing and the separator gap are fixed there; the remaining label placement points are tracked in the re-review.",
+  "evidence": [
+    "E-20261207T125240Z-M03-c8b8180538"
+  ],
+  "resolves_events": [
+    "E-20261207T121825Z-M03-1cd4d63a80"
+  ]
+}

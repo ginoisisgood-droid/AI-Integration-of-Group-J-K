@@ -1,0 +1,277 @@
+/* Scoped Activity Diagram SVG & panel styles harmonised with the unified app theme. */
+
+.activity-workspace #canvas-wrap {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.activity-workspace #canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #f8fafc;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.activity-workspace #canvas.panning {
+  cursor: grabbing;
+}
+
+.activity-workspace #canvas.mode-addNode,
+.activity-workspace #canvas.mode-connect {
+  cursor: crosshair;
+}
+
+.activity-workspace .toolbar button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.activity-workspace .act-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+.activity-workspace #sidebar .act-row,
+.activity-workspace #sidebar .row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.activity-workspace #sidebar input[type='text'],
+.activity-workspace #sidebar input[type='number'],
+.activity-workspace #sidebar select,
+.activity-workspace #sidebar textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 0.82rem;
+  background: #ffffff;
+}
+
+.activity-workspace #sidebar textarea {
+  resize: vertical;
+  min-height: 44px;
+}
+
+.activity-workspace #sidebar .btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.activity-workspace #sidebar .btn-row .danger {
+  color: #dc2626;
+}
+
+.activity-workspace .act-metrics {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.activity-workspace .act-metrics td {
+  padding: 3px 0;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.activity-workspace .act-metrics td.cur,
+.activity-workspace .act-metrics td.auto {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-workspace .act-metrics td.cur {
+  font-weight: 600;
+}
+
+.activity-workspace .act-metrics tr.bad td.cur {
+  color: #dc2626;
+}
+
+.activity-workspace .act-metrics tr.good td.cur {
+  color: #16a34a;
+}
+
+.activity-workspace .act-help ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  color: #4b5563;
+}
+
+.activity-workspace .act-help li {
+  margin-bottom: 3px;
+}
+
+.activity-workspace .small {
+  font-size: 0.76rem;
+}
+
+.activity-workspace #toast {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  max-width: 80%;
+}
+
+.activity-workspace #toast.show {
+  opacity: 0.95;
+}
+
+.activity-workspace #mode-hint {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.activity-workspace .act-load-error {
+  position: absolute;
+  inset: 24px;
+  color: #dc2626;
+  font-size: 0.9rem;
+}
+
+/* SVG overlays for PrettyAD Activity Diagram */
+.activity-workspace .lane-body { fill: #ffffff; stroke: none; }
+.activity-workspace .lane-body.drop { fill: #eef7ee; }
+.activity-workspace .lane-header { fill: transparent; cursor: grab; }
+.activity-workspace .lane-header:hover { fill: rgba(37, 99, 235, 0.06); }
+.activity-workspace .lane-header.selected { fill: rgba(255, 138, 0, 0.14); }
+.activity-workspace .lane-btn { cursor: pointer; }
+.activity-workspace .lane-btn rect { fill: transparent; }
+.activity-workspace .lane-btn text { fill: #9aa3b0; font-size: 10px; pointer-events: none; }
+.activity-workspace .lane-btn:hover text { fill: #2563eb; }
+.activity-workspace .lane-resize { fill: transparent; cursor: col-resize; }
+.activity-workspace .lane-resize:hover { fill: rgba(37, 99, 235, 0.18); }
+
+.activity-workspace .node-hit { cursor: grab; }
+.activity-workspace .node-hit .box { fill: transparent; stroke: transparent; stroke-width: 2; }
+.activity-workspace .node-hit:hover .box { stroke: rgba(37, 99, 235, 0.45); }
+.activity-workspace .node-hit.selected .box { stroke: #ff8a00; stroke-width: 2.4; }
+.activity-workspace .node-hit.connect-src .box { stroke: #2563eb; stroke-dasharray: 4 3; stroke-width: 2.2; }
+.activity-workspace .port { fill: #2563eb; stroke: #ffffff; stroke-width: 1.5; opacity: 0; cursor: crosshair; }
+.activity-workspace .node-hit:hover .port,
+.activity-workspace .node-hit.selected .port { opacity: 1; }
+
+.activity-workspace .edge-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+.activity-workspace .edge-sel { fill: none; stroke: #ff8a00; stroke-width: 2.6; opacity: 0.85; pointer-events: none; }
+.activity-workspace .seg-handle { fill: #ffffff; stroke: #ff8a00; stroke-width: 1.8; }
+.activity-workspace .seg-handle.h { cursor: ns-resize; }
+.activity-workspace .seg-handle.v { cursor: ew-resize; }
+
+.activity-workspace .region-hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+.activity-workspace .region-sel { fill: none; stroke: #ff8a00; stroke-width: 2.2; stroke-dasharray: 5 3; pointer-events: none; }
+.activity-workspace .note-hit { fill: transparent; stroke: transparent; stroke-width: 2; cursor: grab; }
+.activity-workspace .note-hit:hover { stroke: rgba(37, 99, 235, 0.45); }
+.activity-workspace .note-hit.selected { stroke: #ff8a00; stroke-width: 2.2; }
+
+.activity-workspace .guide { stroke: #2563eb; stroke-width: 1; stroke-dasharray: 4 4; pointer-events: none; }
+.activity-workspace .rubber { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; pointer-events: none; }
+
+/* Activity dialogs */
+.activity-workspace dialog.act-dialog {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 18px 20px;
+  min-width: 340px;
+  max-width: 92vw;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.activity-workspace dialog.act-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.activity-workspace dialog.act-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.activity-workspace #saved-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.activity-workspace #saved-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.activity-workspace #saved-list .name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.activity-workspace .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.activity-workspace .pa-form {
+  width: min(620px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-workspace .pa-form textarea {
+  width: 100%;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.activity-workspace .pa-form fieldset {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-workspace .act-error {
+  color: #dc2626;
+  font-size: 0.82rem;
+  min-height: 1.2em;
+}

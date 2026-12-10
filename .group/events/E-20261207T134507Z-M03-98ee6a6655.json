@@ -1,0 +1,32 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T134507Z-M03-98ee6a6655",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T13:45:07.391935Z",
+  "related_events": [
+    "E-20261207T132012Z-M01-40280b4cc5"
+  ],
+  "change_id": "C-M01-5fb4f647cf",
+  "verdict": "accept_with_changes",
+  "summary": "WP1 的匯入、1.1 存檔、UML 診斷與八組範例可用；M02 指出的偽狀態尺寸、分區留白、匯入名稱與驗證問題已修正。編輯器建立的圖存檔後可完整還原，四個 SMD 範例在 LR、TB 都能排版與匯出。單獨版本 110/110 通過，併入 M03 分支與 M02 最新版後 181/181 通過。併進 main 前建議處理下列事項。",
+  "issues": [
+    "src/editor/umlGeometry.ts 仍是 M02 舊版（ea87ad0）的整份複本。直接和 M02 最新的 02e08b2 合併會發生 add/add 衝突（git merge-tree 重現）。建議用 groupctl integrate 併入 WP2 的變更，WP1 不要自行提交這個檔案。",
+    "metadata.smdOwners 在編輯後不會更新。匯入的複合狀態在編輯器切出並行區域後，兩端一起移進新區域的連線會出現使用者無法消除的 uml-region-owner 警告（重現：uml-pseudostates 範例分割 Session，transition-3 與 transition-4）。建議編輯時更新或移除對應的 owner。",
+    "removeElement 刪掉中間的並行區域後，騰出的範圍不屬於任何區域（重現：剩下兩區為 y235..373 與 y473..573）。在那裡新增的狀態會歸到複合狀態，畫面上卻像在第一區。建議讓相鄰區域補上該範圍。",
+    "projectVisibleGraph 讓沒有 role 的舊區域一律以複合狀態顯示，會改掉 Group M 區域原本的虛線外觀，也使 M03 屬性面板的「一般區域」選項沒有作用。請團隊確認這是預期行為，M03 再配合調整。",
+    "次要（原有的移動規則，非本次新增）：把狀態拖過分隔線時，所屬區域會撐大蓋到隔壁區域，狀態看起來換了區，實際歸屬沒變。",
+    "次要：WP1 的認領與整合說明寫在根目錄 assignment.md，但 group.json 指定的分工檔是 .group/assignment/assignment.md，兩份內容已不一致。"
+  ],
+  "tests_run": [
+    "106d7bb 獨立 worktree 執行 py scripts/run_checks.py：110/110（15 檔）、型別檢查與建置通過",
+    "試併入 people/M03/ui-uml-editor（77fae0b，未推送）：無衝突，174/174 與建置通過；再併 02e08b2：無衝突，181/181 與建置通過",
+    "暫時的 Vitest 探針（未提交）：編輯器建圖後存檔還原、四個 SMD 範例 LR/TB 排版與匯出、分割匯入複合狀態後的診斷、刪除並行區域、拖曳跨分隔線",
+    "未做瀏覽器操作驗收"
+  ],
+  "inspected_commit": "106d7bbc80b5bb175c1f8930dee694862518231a",
+  "evidence": [
+    "讀過 2f928ce..106d7bb 的原始碼與測試差異；umlGeometry.ts 以 git diff 確認與 ea87ad0 相同；範例檔抽查。"
+  ]
+}

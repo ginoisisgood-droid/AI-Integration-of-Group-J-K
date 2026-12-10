@@ -1,0 +1,28 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T121825Z-M03-1cd4d63a80",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T12:18:25.795969Z",
+  "related_events": [
+    "E-20261207T110557Z-M02-06708ee18d"
+  ],
+  "change_id": "C-M02-04fee1980f",
+  "verdict": "accept_with_changes",
+  "summary": "WP2 geometry and layout are a sound base for WP3: typecheck, 110/110 tests and build pass at the reviewed commit. Two visual defects in top-down layout and one node-resizing behaviour change should be followed up. None of them blocks integration.",
+  "issues": [
+    "TB layout puts a single entryPoint at the top-centre of its composite, exactly where computeRegionLabelBox puts the composite name, so the port is hidden. Probe: port x233-251 y-9..9 lies inside name box x194-290 y-10..10. M03's renderer slides the name aside as a workaround.",
+    "TB layout breaks an orthogonal separator at mid-height (buildOrthogonalSeparators) while computeRegionLabelBox names the region at its top-centre, so the gap stays empty. Probe: gap y63..93, name box y10..30. M03's renderer writes the name in the gap.",
+    "normalizeNodeSizeForLayout keeps explicit sizes only for nodes without a label, but importExternalGraph gives every node a label (its id by default), so Auto Layout enlarges small imported nodes: a labelled 40x30 node becomes 100x48, while main keeps 40x30.",
+    "Minor: placeEdgeLabelAvoidingObstacles can move a short transition's label far from its edge, outside its composite (seen in the editor with a long trigger [guard] / effect label after a TB layout)."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at 1ba8012 in a detached worktree: typecheck, vitest 110/110 in 12 files, vite build - pass",
+    "Temporary vitest probe at 1ba8012 (not committed) for the TB entry point and name overlap, the TB separator gap, and node resizing"
+  ],
+  "inspected_commit": "1ba801268b4774501eeea3db48df1b853833d60e",
+  "evidence": [
+    "Read every source hunk of the published diff (editor/geometry.ts, editor/umlGeometry.ts, layout/edgeRouting.ts, layout/hierarchicalLayout.ts, layout/index.ts); tests checked by case name and spot-read."
+  ]
+}

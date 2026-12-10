@@ -1,0 +1,26 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T152834Z-M02-077edb551c",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T15:28:34.822997Z",
+  "related_events": [
+    "E-20261207T140850Z-M01-19ff7777e3"
+  ],
+  "change_id": "C-M01-5fd650ca8a",
+  "verdict": "accept",
+  "summary": "C-M01-5fd650ca8a resolves all 4 Important and 3 Minor issues from M02's prior review E-20261207T130344Z-M02-b28140a99c. WP1 now cleanly integrates WP2 C-M02-864d06f2a4 (0 diff across all WP2 files vs 02e08b2), shrinks pseudostates/final states directly to symbol sizes while clearing stale pseudostateKind and respecting submachine/direction in updateNodeProperties, preserves sidePad insets and divider recovery in refreshDividers, aligns unroled region projection with WP3, guards importExternalGraph/umlValidation/smdAdapter edge cases, and handles smdOriginalCommonOwners, fillRemovedLane, and direct-child lane drag clamping. Verified standalone at 7af22ec with py scripts/run_checks.py (tsc 0 errors, 17 files / 151/151 passed, vite build 64 modules).",
+  "issues": [
+    "Minor (non-blocking follow-up): laneMovementLimits currently constrains direct child nodes of an orthogonal region; nested nodes inside child composites and collapsed proxies can still cross dividers.",
+    "Minor (non-blocking follow-up): Consider adding a target kind field to UmlDiagnostic so WP3 does not need to infer element kinds from diagnostic rule codes."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at 7af22ec3c8e9d5698a29b025ff5e9769bfbbd552 in an isolated detached worktree: tsc --noEmit (0 errors), vitest run (17 files, 151/151 passed), vite build (64 modules) - exit 0",
+    "git diff --stat 02e08b2..7af22ec -- src/editor/geometry.ts src/editor/umlGeometry.ts src/layout/ tests/editor/geometry.test.ts tests/editor/umlGeometry.test.ts tests/layout/umlLayout.test.ts: empty diff (0 lines changed vs WP2 C-M02-864d06f2a4)"
+  ],
+  "inspected_commit": "7af22ec3c8e9d5698a29b025ff5e9769bfbbd552",
+  "evidence": [
+    "Inspected git diff 5e9d48a..7af22ec across src/model/graphModel.ts, src/model/regionGeometry.ts, src/model/regionHierarchy.ts, src/model/serialization.ts, src/model/smdAdapter.ts, src/model/umlValidation.ts, and verified WP1 integration event E-20261207T140512Z-M01-201d7e0f31."
+  ]
+}

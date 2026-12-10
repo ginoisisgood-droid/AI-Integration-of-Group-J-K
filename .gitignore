@@ -1,20 +1,22 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-.pytest_cache/
-
-# groupctl local cache
-.group/local/*
-!.group/local/.gitkeep
-
-# Web & OS
+# Dependencies
 node_modules/
-desktop.ini
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Groupctl local state and backups
+.group/local/
+.groupctl-backup-*
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
+Thumbs.db
+*.log
+.venv*
+__pycache__/
+*.pyc

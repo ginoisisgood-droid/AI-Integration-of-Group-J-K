@@ -1,0 +1,25 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T161601Z-M02-d217e1c08c",
+  "event_type": "final_candidate",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T16:16:01.452936Z",
+  "related_events": [
+    "E-20261207T161546Z-M02-52af807af0"
+  ],
+  "canonical_commit": "f4899d6ac7d1299094929c433aa312d499a696d8",
+  "candidate_report_path": ".group/final/candidate.md",
+  "test_evidence": [
+    "E-20261207T161546Z-M02-52af807af0"
+  ],
+  "known_issues": [
+    "Full manual interactive browser acceptance across all 8 fixtures (LR/TB, editing, save/load 1.1, SVG export) has not been executed by a human yet; verification so far relies on Vitest/DOM tests and automated build checks.",
+    "No undo/redo stack; optional scope items (dragging transition labels, monochrome classroom SVG export, frames for multiple top-level SMD regions) remain unimplemented pending team confirmation.",
+    "Non-blocking follow-up items recorded in accepted reviews: nested nodes/collapsed proxies crossing parallel region dividers, UmlDiagnostic target kind field, Inspector ListField external-update sync, and WP2 edge cases for wide labels in LR first orthogonal regions, long entry/exit point names, and non-UML legacy label avoidance."
+  ],
+  "report_sha256": "445585611e17b40c85438946c1765e9eebbe57dd5d756b266b05fcecd4005ba4",
+  "dispositions": {},
+  "human_evidence": [],
+  "evidence_mode": "real"
+}

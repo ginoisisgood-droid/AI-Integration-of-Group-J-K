@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T152541Z-M03-7272486cff",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T15:25:41.910865Z",
+  "related_events": [
+    "E-20261207T133735Z-M02-62294957de"
+  ],
+  "change_id": "C-M02-864d06f2a4",
+  "verdict": "accept",
+  "summary": "Reviewed C-M02-864d06f2a4, which contains C-M02-33bc7c7536. The three boundary cases from M01's review and the two points of M03's re-review are fixed: long pseudostate names and twelve-line region names stay inside and clear in LR and TB, wide internal labels fit inside their composite, and the four SMD examples lay out without any overlap in both directions. Typecheck, 120/120 tests and build pass at the reviewed commit; it is already integrated into M03's branch (202/202). The notes below are follow-ups and do not block.",
+  "issues": [
+    "In LR, a wide label on a transition inside the first region can cover that region's name (probe: label x21..391 y21..39 over name x176..238 y10..30).",
+    "Names of entry and exit points get no room, because boundary ports are not part of the inner layout that measureInnerLabelOverhang reads: a long exit point name covers the state inside the composite (probe, LR: name x89..279 y70..90 over state x32..152 y32..82).",
+    "Graphs without UML features still skip label avoidance, so in TB each of the cycles-feedback, linear-branch and nested-regions examples keeps one covered label or state; with avoidance forced on, none do. The reason for that gate (WP1 not saving labelOffset) no longer applies, since WP1 now saves it."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at 02e08b2 in a detached worktree: typecheck, vitest 120/120 in 12 files, vite build - pass",
+    "Temporary vitest probes on M03's integrated tree, whose WP2 files are identical to 02e08b2: overlap scan of all 8 examples in LR and TB, long names, multiline region names, wide CJK labels and exit point names (not committed)"
+  ],
+  "inspected_commit": "02e08b2b26d25e9d834aee3bfe38c03bc5c3c029",
+  "evidence": [
+    "Read the full diff ea87ad0..02e08b2: editor/umlGeometry.ts, layout/hierarchicalLayout.ts and both test files."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T152855Z-M02-737f7fcfe8",
+  "event_type": "finding",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T15:28:55.843933Z",
+  "related_events": [
+    "E-20261207T130344Z-M02-b28140a99c"
+  ],
+  "summary": "Resolution recorded: All 4 Important and 3 Minor items from E-20261207T130344Z-M02-b28140a99c are resolved and verified in C-M01-5fd650ca8a (7af22ec), which is now accepted.",
+  "evidence": [
+    "E-20261207T152834Z-M02-077edb551c"
+  ],
+  "resolves_events": [
+    "E-20261207T130344Z-M02-b28140a99c"
+  ]
+}

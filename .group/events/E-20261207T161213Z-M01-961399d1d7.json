@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T161213Z-M01-961399d1d7",
+  "event_type": "finding",
+  "group_id": "GROUP-MN",
+  "person_id": "M01",
+  "created_at": "2026-12-07T16:12:13.488977Z",
+  "related_events": [
+    "E-20261207T133204Z-M01-67a5d543b4"
+  ],
+  "summary": "Resolution recorded: 已由 M01 的新版接受複查 E-20261207T153228Z-M01-a9b302f650 取代，修正版已合併至 main。",
+  "evidence": [],
+  "resolves_events": [
+    "E-20261207T133204Z-M01-67a5d543b4"
+  ]
+}

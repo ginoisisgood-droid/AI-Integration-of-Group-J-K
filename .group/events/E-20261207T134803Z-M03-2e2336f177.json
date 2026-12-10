@@ -1,0 +1,39 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T134803Z-M03-2e2336f177",
+  "event_type": "integration_result",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T13:48:03.221741Z",
+  "related_events": [
+    "E-20261207T132012Z-M01-40280b4cc5"
+  ],
+  "change_id": "C-M01-5fb4f647cf",
+  "target_branch": "people/M03/ui-uml-editor",
+  "result": "success",
+  "merge_commit": "6289a37c9529e3d9a43186690da4f33139c82a62",
+  "conflicts": [],
+  "conflict_resolution_summary": "No textual conflicts",
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "semantic_review": "pass"
+  },
+  "summary": "Merged M01's WP1 change C-M01-5fb4f647cf into M03's branch. Import, save, diagnostics and removal APIs fit the existing editor; legacy regions now project as composites, which M03 adopts in a follow-up commit. The points of review E-20261207T134507Z-M03-98ee6a6655 stay open.",
+  "validation": {
+    "automated_result": "pass",
+    "results": [
+      {
+        "argv": [
+          "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+          "scripts/run_checks.py"
+        ],
+        "exit_code": 0,
+        "stdout": "[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run typecheck\n\n> state-machine-diagram-layout-editor@0.1.0 typecheck\n> tsc --noEmit\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd test\n\n> state-machine-diagram-layout-editor@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90mC:/Users/User/AppData/Local/Temp/groupctl-test-wt1xuxjy/checkout\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/editor/umlGeometry.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/geometry.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/layout.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 46\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/model.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 22\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/metrics/metrics.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 29\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/umlValidation.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/umlLayout.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 67\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/serialization.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/graphModel.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 33\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/editorActions.test.ts \u001b[2m(\u001b[22m\u001b[2m26 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 29\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/integration/endToEnd.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 55\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/rendering.test.tsx \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 42\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/smdAdapter.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 74\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/session.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 85\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/umlRenderer.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 68\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 5\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/visibleProjection.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/openRequests.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m18 passed\u001b[39m\u001b[22m\u001b[90m (18)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m174 passed\u001b[39m\u001b[22m\u001b[90m (174)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:47:56\n\u001b[2m   Duration \u001b[22m 1.67s\u001b[2m (transform 1.51s, setup 0ms, collect 5.76s, tests 608ms, environment 4ms, prepare 4.85s)\u001b[22m\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run build\n\n> state-machine-diagram-layout-editor@0.1.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v6.4.6 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 76 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                    \u001b[39m\u001b[1m\u001b[2m  0.44 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.30 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-CIdAKYxK.css     \u001b[39m\u001b[1m\u001b[2m  3.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   1.26 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/exportSvg-BQ4YpR0E.js  \u001b[39m\u001b[1m\u001b[2m205.40 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  63.38 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-C7mvIdkA.js      \u001b[39m\u001b[1m\u001b[2m347.26 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 110.97 kB\u001b[22m\n\u001b[32m✓ built in 1.11s\u001b[39m\n",
+        "stderr": "",
+        "counts": null,
+        "evidence_state": "pass"
+      }
+    ]
+  }
+}

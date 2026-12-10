@@ -1,0 +1,52 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T110557Z-M02-06708ee18d",
+  "event_type": "change_published",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T11:05:57.654098Z",
+  "related_events": [],
+  "change_id": "C-M02-04fee1980f",
+  "branch": "people/M02/wp2-geometry-layout",
+  "commit": "1ba801268b4774501eeea3db48df1b853833d60e",
+  "summary": "Implement WP2 UML geometry engine, canvas outline/label geometry, and UML-aware hierarchical layout with orthogonal region stacking, boundary port attachment, fork/join routing, and 26 new unit/layout tests (110/110 passing)",
+  "base_commit": "2f928ceef96874f882fd072a4e876b386e78346f",
+  "files_changed": [
+    "src/editor/geometry.ts",
+    "src/editor/umlGeometry.ts",
+    "src/layout/edgeRouting.ts",
+    "src/layout/hierarchicalLayout.ts",
+    "src/layout/index.ts",
+    "tests/editor/geometry.test.ts",
+    "tests/editor/umlGeometry.test.ts",
+    "tests/layout/umlLayout.test.ts"
+  ],
+  "interface_changes": [
+    "Added src/editor/umlGeometry.ts pure TS exports for WP1/WP3: computeUmlNodeSize, computeCompositeHeaderHeight, textWidth, wrapTextLines, formatVertexTitle, formatBehaviorLines, formatInternalTransitionLines, formatCompartmentLines, formatTransitionLabel, barBounds, cornerRadius, computeRegionLabelBox, computeNodeLabelBox, clipToUmlOutline, clampPointToBarOutline, computeEdgeLabelBox, placeEdgeLabelAvoidingObstacles",
+    "Extended src/editor/geometry.ts: DrawnEdge adds optional labelLines and labelBox; clipToOutline accepts VisibleNode | VisibleRegion; drawEdges supports RegionNode.id endpoints and fork/join bar clamping; contentBoxes includes labelBox; zoomAt min scale lowered to 0.02",
+    "Extended src/layout/edgeRouting.ts (optional 5th parameter hints?: EdgeRoutingHints with barSlot/boundaryNormal/inward), src/layout/hierarchicalLayout.ts (orthogonal region stacking with separatorSegments, entryPoint/exitPoint border attachment, composite endpoints, Stage-6 label avoidance), and src/layout/index.ts (measureCrossings indexes both nodes and regions)"
+  ],
+  "tests_run": [
+    "[\"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\pipx\\\\pipx\\\\venvs\\\\groupctl\\\\Scripts\\\\python.exe\", \"scripts/run_checks.py\"]"
+  ],
+  "known_issues": [
+    "Stage-6 edge labelOffset writing is currently gated on UML-enriched graphs (hasUmlFeatures) to preserve round-trip compatibility with legacy serialization.ts until WP1 adds schemaVersion 1.1 labelOffset serialization and visibleProjection.ts UML field passthrough."
+  ],
+  "proposed_for_integration": true,
+  "validation": {
+    "automated_result": "pass",
+    "results": [
+      {
+        "argv": [
+          "C:\\Users\\user\\AppData\\Local\\pipx\\pipx\\venvs\\groupctl\\Scripts\\python.exe",
+          "scripts/run_checks.py"
+        ],
+        "exit_code": 0,
+        "stdout": "[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run typecheck\n\n> state-machine-diagram-layout-editor@0.1.0 typecheck\n> tsc --noEmit\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd test\n\n> state-machine-diagram-layout-editor@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90mC:/Users/user/AppData/Local/Temp/groupctl-test-ojw8t9bh/checkout\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/model/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/umlGeometry.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/geometry.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/model.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/metrics/metrics.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/openRequests.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/layout.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 35\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/umlLayout.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 40\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/integration/endToEnd.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 32\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/editorActions.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/rendering.test.tsx \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/session.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 32\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m110 passed\u001b[39m\u001b[22m\u001b[90m (110)\u001b[39m\n\u001b[2m   Start at \u001b[22m 19:05:50\n\u001b[2m   Duration \u001b[22m 916ms\u001b[2m (transform 988ms, setup 0ms, collect 2.99s, tests 231ms, environment 2ms, prepare 2.25s)\u001b[22m\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run build\n\n> state-machine-diagram-layout-editor@0.1.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v6.4.6 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.44 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  0.29 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-B1fpRr0o.css  \u001b[39m\u001b[1m\u001b[2m  3.29 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  1.24 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-BJDrOy8U.js   \u001b[39m\u001b[1m\u001b[2m299.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 95.88 kB\u001b[22m\n\u001b[32m✓ built in 733ms\u001b[39m\n",
+        "stderr": "",
+        "counts": null,
+        "evidence_state": "pass"
+      }
+    ]
+  }
+}

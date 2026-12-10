@@ -1,0 +1,28 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T144318Z-M03-3b88b7edbe",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T14:43:18.681695Z",
+  "related_events": [
+    "E-20261207T140850Z-M01-19ff7777e3"
+  ],
+  "change_id": "C-M01-5fd650ca8a",
+  "verdict": "accept",
+  "summary": "上次審查（E-20261207T134507Z-M03-98ee6a6655）的事項已處理：WP2 檔案改由 groupctl 整合；切分匯入的複合狀態不再出現無法消除的歸屬警告；刪除並行區域後由鄰區補位；直接放在區域裡的節點不能再拖過分隔線；分工檔已同步。單獨版本 151/151 通過，併入 M03 後 202/202 通過。下列兩點是後續改善，不阻擋整合。",
+  "issues": [
+    "分隔線限制只套用在並行區域的直接子節點。放在區域內複合狀態裡的節點，以及收合成圓圈的複合狀態，仍可拖過分隔線（探針：分隔線 y373，巢狀節點可拖到 y433..483，收合圓圈到 y413..513）。",
+    "審查 C-M03-d8bc03f897 時建議 UmlDiagnostic 回傳目標種類，本版尚未加入。M03 暫時依規則代碼判斷（src/ui/diagnosticTarget.ts），規則增刪時容易失準，建議 WP1 提供 kind 欄位。"
+  ],
+  "tests_run": [
+    "7af22ec 獨立 worktree 執行 py scripts/run_checks.py：151/151（17 檔）、型別檢查與建置通過",
+    "併入 M03 分支（含本輪修正）後執行 py scripts/run_checks.py：202/202、建置通過",
+    "暫時的 Vitest 探針（未提交）：分割 Session 後的診斷、刪除中間並行區域、拖曳跨分隔線、巢狀節點與收合圓圈拖曳",
+    "瀏覽器僅實測 M03 端使用到的診斷、刪除與分區操作"
+  ],
+  "inspected_commit": "7af22ec3c8e9d5698a29b025ff5e9769bfbbd552",
+  "evidence": [
+    "讀過 106d7bb..7af22ec 的原始碼與測試差異；WP2 檔案以 git diff 確認與 02e08b2 相同。"
+  ]
+}

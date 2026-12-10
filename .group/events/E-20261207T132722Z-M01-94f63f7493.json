@@ -1,0 +1,32 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T132722Z-M01-94f63f7493",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M01",
+  "created_at": "2026-12-07T13:27:22.117306Z",
+  "related_events": [
+    "E-20261207T125644Z-M03-a41a1e05f7"
+  ],
+  "change_id": "C-M03-03aed15db5",
+  "verdict": "accept_with_changes",
+  "summary": "M03 修正版改善並行區域排列、複合狀態標題收縮、UML 分隔區間距與連線提示。原提案 148 項測試通過。建議正式整合前修正窄區域存檔、長名稱裁切，並完成 WP3 的操作介面。",
+  "issues": [
+    "高優先｜src/editor/editorActions.ts:339。載入寬 20 px 的合法複合狀態，新增正交區域後至少有一個子區域寬度為 -4，導致匯出的 JSON 無法重新開啟。LR 和 TB 均已重現。請先確保複合狀態寬度容得下兩側留白與最小內容寬度，再建立分區。",
+    "src/editor/useDiagramInteraction.ts:93。已重現 400 × 300 畫布上「符合畫面」會裁掉有長名稱的偽狀態。計算範圍應涵蓋符號和區域標題，SVG 匯出已有可參照的邊界計算。",
+    "src/ui/StateMachineWorkspace.tsx:165。合入 WP1 後，畫面仍未顯示即時 UML 診斷。請接上 backend.validateUmlDocument，並支援從診斷選取對應元素。",
+    "src/editor/useDiagramInteraction.ts:182。Delete 目前只刪除選取的折點。分工計畫要求可刪除選取的節點和連線。請接上 WP1 的 backend.removeElement，保留表單輸入時不觸發刪除的行為。",
+    "src/editor/UmlShapes.tsx:527。連線標籤目前只能選取，缺少計畫要求的拖曳。請以 labelOffset 更新位置，保留節點和折點位置。",
+    "src/ui/Toolbar.tsx:72。分工計畫列有課堂純黑白版 SVG，現有匯出只提供標準樣式，請在驗收前補上或由團隊確認是否調整範圍。"
+  ],
+  "tests_run": [
+    "在 7430d9a56a599d9a189ec107200b5ace5788fb6e 的獨立副本執行 scripts/run_checks.py，148/148 通過，型別檢查及建置成功。",
+    "於同一版本另跑 3 個重現測試，確認窄區域在 LR、TB 都造成存檔無法重開，與長偽狀態名稱在 Fit to View 被裁切。",
+    "以 7430d9a、WP1 106d7bb 和 WP2 589d884 試合併，唯一衝突為 src/editor/umlGeometry.ts。僅在測試副本採用新版幾何檔後，222/222 通過且建置成功。未進行完整瀏覽器互動驗收。"
+  ],
+  "inspected_commit": "7430d9a56a599d9a189ec107200b5ace5788fb6e",
+  "evidence": [
+    "M03 提案 C-M03-03aed15db5，發布事件 E-20261207T125644Z-M03-a41a1e05f7。",
+    "M01 的 WP1 已提供診斷與刪除的底層函式，WP3 尚待串接。M02 的最新 C-M02-33bc7c7536 處理 M03 已知的正交區域及入口連線標籤問題。"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T153453Z-M03-036ec930b8",
+  "event_type": "change_published",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T15:34:53.924115Z",
+  "related_events": [],
+  "change_id": "C-M03-444575b56b",
+  "branch": "people/M03/ui-uml-editor",
+  "commit": "eb93216137041cdf82a77b89d6ace41824d3a8ca",
+  "summary": "Address M01's review E-20261207T152647Z-M01-57dbb76d96 of C-M03-91dd229bfb: a composite is placed only where it and its name fit inside a parallel region, clear of the region names; a state that would reach into the neighbouring region is not created; the canvas says why (206/206 tests passing).",
+  "base_commit": "2f928ceef96874f882fd072a4e876b386e78346f",
+  "files_changed": [
+    "assignment.md",
+    "fixtures/uml-nested-orthogonal.smd.json",
+    "fixtures/uml-orthogonal.smd.json",
+    "fixtures/uml-pseudostates.smd.json",
+    "fixtures/uml-submachine-internal.smd.json",
+    "src/App.tsx",
+    "src/editor/DiagramCanvas.tsx",
+    "src/editor/UmlShapes.tsx",
+    "src/editor/backend.ts",
+    "src/editor/editorActions.ts",
+    "src/editor/exportSvg.ts",
+    "src/editor/geometry.ts",
+    "src/editor/presets.ts",
+    "src/editor/session.ts",
+    "src/editor/umlGeometry.ts",
+    "src/editor/useDiagramInteraction.ts",
+    "src/index.css",
+    "src/layout/edgeRouting.ts",
+    "src/layout/hierarchicalLayout.ts",
+    "src/layout/index.ts",
+    "src/metrics/metrics.ts",
+    "src/model/graphModel.ts",
+    "src/model/index.ts",
+    "src/model/regionGeometry.ts",
+    "src/model/regionHierarchy.ts",
+    "src/model/serialization.ts",
+    "src/model/smdAdapter.ts",
+    "src/model/umlFields.ts",
+    "src/model/umlValidation.ts",
+    "src/model/visibleProjection.ts",
+    "src/types/graph.ts",
+    "src/ui/DiagnosticsPanel.tsx",
+    "src/ui/Inspector.tsx",
+    "src/ui/StateMachineWorkspace.tsx",
+    "src/ui/Toolbar.tsx",
+    "src/ui/diagnosticTarget.ts",
+    "src/ui/elementOptions.ts",
+    "tests/editor/editorActions.test.ts",
+    "tests/editor/geometry.test.ts",
+    "tests/editor/rendering.test.tsx",
+    "tests/editor/session.test.ts",
+    "tests/editor/umlGeometry.test.ts",
+    "tests/editor/umlRenderer.test.tsx",
+    "tests/graphModel.test.ts",
+    "tests/integration/endToEnd.test.ts",
+    "tests/layout/umlLayout.test.ts",
+    "tests/serialization.test.ts",
+    "tests/smdAdapter.test.ts",
+    "tests/umlValidation.test.ts",
+    "tests/visibleProjection.test.ts"
+  ],
+  "interface_changes": [
+    "createState, createVertex and createComposite now throw when a parallel region cannot hold the new element; useDiagramInteraction shows the message and stays in add mode."
+  ],
+  "tests_run": [
+    "[\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.15-64\\\\python.exe\", \"scripts/run_checks.py\"]"
+  ],
+  "known_issues": [
+    "Editing a state that is already in a middle region, for example giving it a very long name, can still make it reach into the neighbours; Auto Layout then makes room.",
+    "UmlDiagnostic carries no target kind, so M03 keeps a list of WP1's transition rule codes that has to follow WP1's rules.",
+    "Not done, pending the team's confirmation of scope: dragging edge labels, a black-and-white SVG, and frames for several top-level regions.",
+    "There is no undo. A long label on a short new transition can cover a nearby symbol until Auto Layout is run."
+  ],
+  "proposed_for_integration": true,
+  "validation": {
+    "automated_result": "pass",
+    "results": [
+      {
+        "argv": [
+          "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+          "scripts/run_checks.py"
+        ],
+        "exit_code": 0,
+        "stdout": "[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run typecheck\n\n> state-machine-diagram-layout-editor@0.1.0 typecheck\n> tsc --noEmit\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd test\n\n> state-machine-diagram-layout-editor@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90mC:/Users/User/AppData/Local/Temp/groupctl-test-53ic9e9i/checkout\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/editor/umlGeometry.test.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 40\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/geometry.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 27\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/layout.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 110\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/model.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 40\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/metrics/metrics.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 68\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/umlValidation.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 30\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/graphModel.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 84\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/serialization.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/umlLayout.test.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 202\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/integration/endToEnd.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 144\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/rendering.test.tsx \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 105\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/smdAdapter.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 183\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/editorActions.test.ts \u001b[2m(\u001b[22m\u001b[2m40 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 154\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/session.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 217\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/visibleProjection.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/umlRenderer.test.tsx \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 294\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/openRequests.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m18 passed\u001b[39m\u001b[22m\u001b[90m (18)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m206 passed\u001b[39m\u001b[22m\u001b[90m (206)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:34:33\n\u001b[2m   Duration \u001b[22m 4.31s\u001b[2m (transform 4.86s, setup 0ms, collect 16.74s, tests 1.75s, environment 10ms, prepare 12.69s)\u001b[22m\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run build\n\n> state-machine-diagram-layout-editor@0.1.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v6.4.6 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 79 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                    \u001b[39m\u001b[1m\u001b[2m  0.44 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.30 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-YQbfFvM_.css     \u001b[39m\u001b[1m\u001b[2m  4.18 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   1.39 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/exportSvg-BDr7DE38.js  \u001b[39m\u001b[1m\u001b[2m205.15 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  63.28 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-BF5vV74A.js      \u001b[39m\u001b[1m\u001b[2m355.63 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 113.93 kB\u001b[22m\n\u001b[32m✓ built in 2.92s\u001b[39m\n",
+        "stderr": "",
+        "counts": null,
+        "evidence_state": "pass"
+      }
+    ]
+  }
+}

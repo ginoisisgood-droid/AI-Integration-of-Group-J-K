@@ -1,0 +1,46 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T133735Z-M02-62294957de",
+  "event_type": "change_published",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T13:37:35.116786Z",
+  "related_events": [],
+  "change_id": "C-M02-864d06f2a4",
+  "branch": "people/M02/wp2-geometry-layout",
+  "commit": "02e08b2b26d25e9d834aee3bfe38c03bc5c3c029",
+  "summary": "Address all 3 WP2 boundary cases from M01 review E-20261207T133204Z-M01-67a5d543b4: (1) include outer pseudostate/final node label boxes (computeNodeLabelBox overhang) in orthogonal and non-orthogonal composite insets/sizing so long choice labels stay inside bounds and clear neighboring region labels; (2) reserve minimum vertical height for multiline TB orthogonal region labels (computeLabelSize(label, 11).height + 36) so 12-line names keep 2 visible separator segments and stay inside bounds; (3) precompute internal transition label dimensions (measureEdgeLabel) to expand enclosing composite/orthogonal widths and vertical padding so wide CJK internal entryPoint labels fit completely inside in both LR and TB. Verified with py scripts/run_checks.py (tsc 0 errors, vitest 12 files / 120/120 passed, vite build 55 modules succeeded).",
+  "base_commit": "2f928ceef96874f882fd072a4e876b386e78346f",
+  "files_changed": [
+    "src/editor/geometry.ts",
+    "src/editor/umlGeometry.ts",
+    "src/layout/edgeRouting.ts",
+    "src/layout/hierarchicalLayout.ts",
+    "src/layout/index.ts",
+    "tests/editor/geometry.test.ts",
+    "tests/editor/umlGeometry.test.ts",
+    "tests/layout/umlLayout.test.ts"
+  ],
+  "interface_changes": [],
+  "tests_run": [
+    "[\"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\pipx\\\\pipx\\\\venvs\\\\groupctl\\\\Scripts\\\\python.exe\", \"scripts/run_checks.py\"]"
+  ],
+  "known_issues": [],
+  "proposed_for_integration": true,
+  "validation": {
+    "automated_result": "pass",
+    "results": [
+      {
+        "argv": [
+          "C:\\Users\\user\\AppData\\Local\\pipx\\pipx\\venvs\\groupctl\\Scripts\\python.exe",
+          "scripts/run_checks.py"
+        ],
+        "exit_code": 0,
+        "stdout": "[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run typecheck\n\n> state-machine-diagram-layout-editor@0.1.0 typecheck\n> tsc --noEmit\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd test\n\n> state-machine-diagram-layout-editor@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90mC:/Users/user/AppData/Local/Temp/groupctl-test-e49dtguq/checkout\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/model/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/umlGeometry.test.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/geometry.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 8\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/model.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/metrics/metrics.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/openRequests.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/layout.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 39\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/integration/endToEnd.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 36\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/umlLayout.test.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 70\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/editorActions.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/rendering.test.tsx \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/session.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 31\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m120 passed\u001b[39m\u001b[22m\u001b[90m (120)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:37:27\n\u001b[2m   Duration \u001b[22m 962ms\u001b[2m (transform 1.15s, setup 0ms, collect 3.25s, tests 264ms, environment 3ms, prepare 2.46s)\u001b[22m\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run build\n\n> state-machine-diagram-layout-editor@0.1.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v6.4.6 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.44 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  0.29 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-B1fpRr0o.css  \u001b[39m\u001b[1m\u001b[2m  3.29 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  1.24 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-Di5Hv_rt.js   \u001b[39m\u001b[1m\u001b[2m304.25 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 97.83 kB\u001b[22m\n\u001b[32m✓ built in 710ms\u001b[39m\n",
+        "stderr": "",
+        "counts": null,
+        "evidence_state": "pass"
+      }
+    ]
+  }
+}

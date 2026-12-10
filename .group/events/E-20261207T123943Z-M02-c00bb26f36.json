@@ -1,0 +1,31 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T123943Z-M02-c00bb26f36",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T12:39:43.479084Z",
+  "related_events": [
+    "E-20261207T122006Z-M03-f4a66e7a7b"
+  ],
+  "change_id": "C-M03-246d6784ac",
+  "verdict": "accept_with_changes",
+  "summary": "WP3 delivers a clean 7-layer UML 2.5 SVG renderer, dynamic SVG export, editor actions, and updated Inspector/Toolbar UI with 0 WP1/WP2 file boundary violations and 138/138 passing tests when combined with WP2. Four Important geometry/state issues and several Minor polish items should be addressed. Also note WP2 has published C-M02-f9f63aad23 addressing all 4 items from your earlier WP2 review.",
+  "issues": [
+    "Important: src/editor/UmlShapes.tsx:378-388 (Compartments) combines behaviors and internal lines in one <Lines lineHeight={13} /> and draws the second <Divider> at top + behaviors.length * 13 + 4 without shifting internal lines down by the 8px gap reserved by WP2 (computeUmlNodeSize/computeCompositeHeaderHeight extraDividerGap = 8), so the second divider crowds the last behavior descender and first internal line.",
+    "Important: src/editor/editorActions.ts:357 (addOrthogonalRegion) does not upgrade an existing region with role === undefined to role: 'composite' when adding orthogonal regions, leaving Containers rendering the outer composite as a dashed purple legacy region rather than a solid UML composite.",
+    "Important: src/editor/editorActions.ts:352-358 (addOrthogonalRegion) hardcodes stacking newly added orthogonal regions downward along y; if the composite was laid out with direction: 'TB' (side-by-side along x), adding another orthogonal region mixes a full-width bottom band and breaks separatorsFor horizontal/vertical axis inference.",
+    "Important: src/editor/editorActions.ts:489-491 (updateRegion) uses Math.max(0, computeCompositeHeaderHeight(next) - computeCompositeHeaderHeight(region)), growing the composite upward when adding behaviors/internal transitions without ever shrinking back when cleared.",
+    "Minor: src/ui/Inspector.tsx:45-68 (ListField) initializes draft state via useState without syncing when props.value changes externally (or when switching elements sharing mount), so undo/reset/external edits can leave stale input text.",
+    "Minor: src/editor/UmlShapes.tsx:222 uses raw edge.label in <title> instead of formatTransitionLabel(edge), omitting triggers/guard/effect in hover tooltips.",
+    "Minor: src/editor/exportSvg.ts:11 embeds raw literal BMP boundary characters in NOT_XML regex—use ASCII Unicode escapes (/[^\\t\\n\\r\\x20-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]/gu); also in src/ui/Inspector.tsx:271-273 consider disabling 'orthogonal-region' role when the region already owns orthogonal-region children.",
+    "Note (WP1 & WP2 follow-ups): Remove-element UI and replacing the temporary projectWithUml shim are expected once WP1 lands; WP2 C-M02-f9f63aad23 (commit ea87ad0) has fixed TB entryPoint/title overlap, computeRegionLabelBox(separatorSegments) alignment, imported small node sizing, and internal TB label containment—once merged you can simplify compositeNameBox and regionNameBox workarounds if desired."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at ede391531162e6919569e2dd76f0761d4c47e04f in an isolated detached worktree: tsc --noEmit (0 errors), vitest run (13 files, 138/138 tests passed), vite build (68 modules transformed including dynamic exportSvg chunk) - exit 0"
+  ],
+  "inspected_commit": "ede391531162e6919569e2dd76f0761d4c47e04f",
+  "evidence": [
+    "Checked git diff --stat 1ba8012..ede3915: zero files touched inside WP1 or WP2; inspected all 15 added/modified WP3 source & test files plus src/editor/session.ts (+14 lines)."
+  ]
+}

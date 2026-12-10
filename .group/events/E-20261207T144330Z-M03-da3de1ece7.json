@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T144330Z-M03-da3de1ece7",
+  "event_type": "finding",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T14:43:30.190692Z",
+  "related_events": [
+    "E-20261207T134507Z-M03-98ee6a6655"
+  ],
+  "summary": "Resolution recorded: 已由 C-M01-5fd650ca8a 的複審取代：WP2 檔案複本、無法消除的歸屬警告、刪除區域後的空帶、拖過分隔線與分工檔不一致都已處理，舊區域依分工說明以複合狀態顯示。巢狀節點仍可拖過分隔線，記在複審裡作為後續事項。",
+  "evidence": [
+    "E-20261207T144218Z-M03-a9efe163cb"
+  ],
+  "resolves_events": [
+    "E-20261207T134507Z-M03-98ee6a6655"
+  ]
+}

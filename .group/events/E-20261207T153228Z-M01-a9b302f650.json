@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T153228Z-M01-a9b302f650",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M01",
+  "created_at": "2026-12-07T15:32:28.556886Z",
+  "related_events": [
+    "E-20261207T133735Z-M02-62294957de"
+  ],
+  "change_id": "C-M02-864d06f2a4",
+  "verdict": "accept",
+  "summary": "複查 M01 上次審查的三個案例均已修正。原長 choice 名稱不再遮住直向區域名稱，12 行區域名稱仍保留分隔線，原長中文入口轉移標籤在橫向和直向都完整留在複合狀態內。建議接受。",
+  "issues": [
+    "非阻擋後續事項｜src/layout/hierarchicalLayout.ts 的 measureInnerLabelOverhang 未涵蓋入口與出口的外部文字。橫向測試中，出口命名為「流程結束後回到主要選單」時，名稱仍會遮住內部 Working 狀態。前版 589d884 與本版 02e08b2 都有相同重疊。後續可在擺放連接點時保留外部名稱空間。"
+  ],
+  "tests_run": [
+    "在 02e08b2b26d25e9d834aee3bfe38c03bc5c3c029 獨立副本執行 scripts/run_checks.py，120/120 項通過，型別檢查與建置成功。",
+    "另用 M01 上次的案例重測，直向 choice 名稱不遮擋區名、12 行名稱保留兩段分隔線、長中文標籤在 LR 與 TB 都留在框內。另在前後兩版重現長出口名稱重疊。",
+    "在已包含這份 WP2 與最新版 WP1 的 M03 版本 d8d19ee 上，另跑八個範例的 LR/TB 共 16 組。都能排版、存檔重開並匯出 SVG。未做完整人工瀏覽器驗收。"
+  ],
+  "inspected_commit": "02e08b2b26d25e9d834aee3bfe38c03bc5c3c029",
+  "evidence": [
+    "M02 的 C-M02-864d06f2a4 發布事件是 E-20261207T133735Z-M02-62294957de。對照原審查 E-20261207T133204Z-M01-67a5d543b4。",
+    "Git 祖先檢查確認 M01 和 M03 的分支已含有此 WP2 提案的確切提交。"
+  ]
+}

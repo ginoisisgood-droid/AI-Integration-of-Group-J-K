@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    { "id": "boot", "label": "Boot" },
+    { "id": "auth_check", "label": "AuthCheck" },
+    { "id": "mfa", "label": "MFA" },
+    { "id": "queue", "label": "Queued" },
+    { "id": "parse", "label": "Parsing" },
+    { "id": "exec", "label": "Executing" },
+    { "id": "retry", "label": "RetryWait" },
+    { "id": "verify", "label": "Verifying" },
+    { "id": "error", "label": "Error" },
+    { "id": "done", "label": "Done" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "boot", "target": "mfa", "label": "sso" },
+    { "id": "e2", "source": "boot", "target": "auth_check", "label": "login" },
+    { "id": "e3", "source": "auth_check", "target": "error", "label": "denied" },
+    { "id": "e4", "source": "auth_check", "target": "queue", "label": "enqueue" },
+    { "id": "e5", "source": "mfa", "target": "parse", "label": "fast" },
+    { "id": "e6", "source": "parse", "target": "exec", "label": "run" },
+    { "id": "e7", "source": "parse", "target": "retry", "label": "backoff" },
+    { "id": "e8", "source": "retry", "target": "parse", "label": "retry" },
+    { "id": "e9", "source": "queue", "target": "verify", "label": "audit" },
+    { "id": "e10", "source": "exec", "target": "verify", "label": "finish" },
+    { "id": "e11", "source": "retry", "target": "verify", "label": "fallback" },
+    { "id": "e12", "source": "verify", "target": "done", "label": "pass" },
+    { "id": "e13", "source": "verify", "target": "error", "label": "fail" },
+    { "id": "e14", "source": "error", "target": "boot", "label": "reset" }
+  ],
+  "regions": [
+    {
+      "id": "r_auth",
+      "label": "Authentication",
+      "parent": null,
+      "children": ["auth_check", "mfa"]
+    },
+    {
+      "id": "r_active",
+      "label": "ActiveSession",
+      "parent": null,
+      "children": ["queue", "r_processing", "verify"]
+    },
+    {
+      "id": "r_processing",
+      "label": "TaskProcessing",
+      "parent": "r_active",
+      "children": ["parse", "exec", "retry"]
+    }
+  ],
+  "metadata": {
+    "name": "Nested Hierarchical Demo State Machine",
+    "category": "demo-hierarchical"
+  }
+}

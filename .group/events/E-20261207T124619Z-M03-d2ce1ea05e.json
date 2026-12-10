@@ -1,0 +1,27 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T124619Z-M03-d2ce1ea05e",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T12:46:19.291959Z",
+  "related_events": [
+    "E-20261207T123907Z-M02-a87e187ef2"
+  ],
+  "change_id": "C-M02-f9f63aad23",
+  "verdict": "accept_with_changes",
+  "summary": "Re-review after the fixes for E-20261207T121825Z-M03-1cd4d63a80. The top-down entry point no longer hides the composite name, imported small nodes keep their size, and region names now sit in the separator gap. Typecheck, 113/113 tests and build pass. A trial merge into M03's branch has no conflicts, passes 141/141 tests and build, and both sides place names identically. Two points remain; neither blocks integration.",
+  "issues": [
+    "Introduced by this fix: in TB layout a region name is now centred on the vertical separator, but the layout reserves no room for it, so it covers the states on both sides. Probe: name x135..217 y68..88 overlaps states at x36..156 and x196..316 (y40..90); at 1ba8012 the name sat above them. LR is unaffected. M03's renderer already wrote names there, so the app shows this too; reserving half the name width on each side of a vertical separator in the layout would fix both.",
+    "Earlier item 4 is only partly fixed: the composite container is skipped for every transition touching an entry or exit point, so a transition from an entry point to an inner state still gets its label outside the composite (the case first reported). Probe: label x81..280 y-32..-14, composite x0..208 y0..140, although there is room above the state. The inside/outside test already used to route port transitions could decide when to apply the container."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at ea87ad0 in a detached worktree: typecheck, vitest 113/113, vite build - pass",
+    "Trial merge of ea87ad0 into people/M03/ui-uml-editor (bd6a998), not committed: no conflicts; run_checks pass with 141/141 tests",
+    "Temporary vitest probes (not committed) for the earlier four items and for TB/LR region names at 1ba8012 and ea87ad0"
+  ],
+  "inspected_commit": "ea87ad028909ddb1415a09c1a6146a09180cf04b",
+  "evidence": [
+    "Read the whole fix diff 1ba8012..ea87ad0: editor/umlGeometry.ts, layout/hierarchicalLayout.ts and both test files."
+  ]
+}

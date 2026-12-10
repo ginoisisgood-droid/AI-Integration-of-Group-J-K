@@ -1,0 +1,70 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T125644Z-M03-a41a1e05f7",
+  "event_type": "change_published",
+  "group_id": "GROUP-MN",
+  "person_id": "M03",
+  "created_at": "2026-12-07T12:56:44.824142Z",
+  "related_events": [],
+  "change_id": "C-M03-03aed15db5",
+  "branch": "people/M03/ui-uml-editor",
+  "commit": "7430d9a56a599d9a189ec107200b5ace5788fb6e",
+  "summary": "Address M02's review E-20261207T123943Z-M02-c00bb26f36 of C-M03-246d6784ac and integrate C-M02-f9f63aad23: parallel regions keep their arrangement and become composite, composite headers shrink again, compartment spacing and transition hover text fixed, XML filter escaped (148/148 tests passing). The reported stale ListField draft is unchanged: inspector forms are keyed by element id and nothing else edits their values.",
+  "base_commit": "2f928ceef96874f882fd072a4e876b386e78346f",
+  "files_changed": [
+    "src/App.tsx",
+    "src/editor/DiagramCanvas.tsx",
+    "src/editor/UmlShapes.tsx",
+    "src/editor/editorActions.ts",
+    "src/editor/exportSvg.ts",
+    "src/editor/geometry.ts",
+    "src/editor/session.ts",
+    "src/editor/umlGeometry.ts",
+    "src/editor/useDiagramInteraction.ts",
+    "src/index.css",
+    "src/layout/edgeRouting.ts",
+    "src/layout/hierarchicalLayout.ts",
+    "src/layout/index.ts",
+    "src/ui/Inspector.tsx",
+    "src/ui/StateMachineWorkspace.tsx",
+    "src/ui/Toolbar.tsx",
+    "src/ui/elementOptions.ts",
+    "tests/editor/editorActions.test.ts",
+    "tests/editor/geometry.test.ts",
+    "tests/editor/session.test.ts",
+    "tests/editor/umlGeometry.test.ts",
+    "tests/editor/umlRenderer.test.tsx",
+    "tests/layout/umlLayout.test.ts"
+  ],
+  "interface_changes": [
+    "addOrthogonalRegion takes an optional LayoutDirection, used when a composite is first split.",
+    "regionNameBox is removed from src/editor/UmlShapes.tsx; computeRegionLabelBox now centres on the separator gap itself.",
+    "The inspector no longer offers to turn a state with parallel regions into a plain or orthogonal region."
+  ],
+  "tests_run": [
+    "[\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.15-64\\\\python.exe\", \"scripts/run_checks.py\"]"
+  ],
+  "known_issues": [
+    "Saving then reloading loses UML data until WP1: loadSavedDocument keeps only the basic fields and rejects schemaVersion 1.1.",
+    "Waiting for WP1: smd.json adapter, UML diagnostics, integrated examples, and transitions to or from a composite state.",
+    "In TB layout a region name on a vertical separator can cover states beside it, and a long label on a transition from an entry point can leave its composite (see E-20261207T124619Z-M03-d2ce1ea05e).",
+    "States, transitions and regions cannot be deleted yet; the WP3 requirement list does not ask for it."
+  ],
+  "proposed_for_integration": true,
+  "validation": {
+    "automated_result": "pass",
+    "results": [
+      {
+        "argv": [
+          "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+          "scripts/run_checks.py"
+        ],
+        "exit_code": 0,
+        "stdout": "[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run typecheck\n\n> state-machine-diagram-layout-editor@0.1.0 typecheck\n> tsc --noEmit\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd test\n\n> state-machine-diagram-layout-editor@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.7 \u001b[39m\u001b[90mC:/Users/User/AppData/Local/Temp/groupctl-test-bypw7jf0/checkout\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/model/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/umlGeometry.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/geometry.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/model/model.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/metrics/metrics.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 20\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/openRequests.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/layout.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 41\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/layout/umlLayout.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 55\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/editorActions.test.ts \u001b[2m(\u001b[22m\u001b[2m26 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 22\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/integration/endToEnd.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 46\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/session.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 46\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/rendering.test.tsx \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 31\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/editor/umlRenderer.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 51\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m13 passed\u001b[39m\u001b[22m\u001b[90m (13)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m148 passed\u001b[39m\u001b[22m\u001b[90m (148)\u001b[39m\n\u001b[2m   Start at \u001b[22m 20:56:36\n\u001b[2m   Duration \u001b[22m 1.10s\u001b[2m (transform 1.15s, setup 0ms, collect 3.49s, tests 355ms, environment 3ms, prepare 2.92s)\u001b[22m\n\n[run_checks] Running: C:\\Program Files\\nodejs\\npm.cmd run build\n\n> state-machine-diagram-layout-editor@0.1.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v6.4.6 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 68 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                    \u001b[39m\u001b[1m\u001b[2m  0.44 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   0.30 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-CIdAKYxK.css     \u001b[39m\u001b[1m\u001b[2m  3.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   1.26 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/exportSvg-CgipgW0z.js  \u001b[39m\u001b[1m\u001b[2m205.40 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  63.38 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-2gkUSAL8.js      \u001b[39m\u001b[1m\u001b[2m326.96 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 104.81 kB\u001b[22m\n\u001b[32m✓ built in 1.06s\u001b[39m\n",
+        "stderr": "",
+        "counts": null,
+        "evidence_state": "pass"
+      }
+    ]
+  }
+}

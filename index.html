@@ -1,46 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UML Sequence Diagram Editor — Integrated Dynamic &amp; Professional Renderer</title>
-  <link rel="stylesheet" href="./web/editor/editor.css" />
-  <link rel="stylesheet" href="./web/styles.css" />
-</head>
-<body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="app-brand">
-        <h1 class="app-title">UML Sequence Diagram Editor</h1>
-        <select id="select-demo" class="demo-select" aria-label="Choose sample diagram"></select>
-      </div>
-      <div class="app-toolbar">
-        <button id="btn-add-lifeline" type="button" class="btn">+ Lifeline</button>
-        <button id="btn-add-message" type="button" class="btn">+ Message</button>
-        <button id="btn-add-fragment" type="button" class="btn">+ Fragment</button>
-        <button id="btn-add-ref" type="button" class="btn">+ Ref</button>
-        <span class="toolbar-sep" aria-hidden="true"></span>
-        <button id="btn-save" type="button" class="btn btn-primary">Save Layout</button>
-        <button id="btn-reset" type="button" class="btn">Reset Auto Layout</button>
-        <button id="btn-export-svg" type="button" class="btn">Export SVG</button>
-        <button id="btn-export" type="button" class="btn">Export JSON</button>
-        <label class="btn file-btn">
-          Import JSON
-          <input id="input-import" type="file" accept="application/json,.json" hidden />
-        </label>
-      </div>
-    </header>
-
-    <div class="status-bar">
-      <span id="status-text">Loading diagram...</span>
-      <span class="hints">
-        Drag lifelines ↔ · Drag arrows ↕ · Double-click lifeline/arrow/ref to edit · Drag fragment tab / divider / corner · Click fragment tab to edit · Right-click canvas to draw UML blocks
-      </span>
-    </div>
-
-    <div id="diagram-canvas"></div>
-  </div>
-
-  <script type="module" src="./web/app.js"></script>
-</body>
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UML Behavioral Diagram Studio — State Machine · Sequence · Activity</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

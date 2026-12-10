@@ -1,0 +1,31 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T130344Z-M02-b28140a99c",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T13:03:44.611288Z",
+  "related_events": [
+    "E-20261207T125443Z-M01-8437880920"
+  ],
+  "change_id": "C-M01-0971b7e996",
+  "verdict": "accept_with_changes",
+  "summary": "WP1 delivers solid coverage of Group N SMD 0.1.0-draft import, strict UML field parsing, schemaVersion 1.1 round-trip persistence (preserving labelOffset and separatorSegments), non-blocking UML 2.5.1 validation, region-aware metrics, structuredClone immutability, and 4 UML fixtures (105/105 standalone tests and 134/134 when trial-merged with WP2 ea87ad0). Four Important boundary/behavior issues and three Minor improvements should be resolved before final integration.",
+  "issues": [
+    "Important: File ownership boundary — src/editor/umlGeometry.ts (+709 lines) belongs to WP2 (M02). Committing a full copy onto a main-based branch instead of integrating C-M02-f9f63aad23 via groupctl integrate risks future Git add/add merge conflicts on WP2 follow-ups. Also note src/editor/session.ts overlaps WP3 and tests/editor/rendering.test.tsx modifies WP3 canvas rendering expectations.",
+    "Important: src/model/graphModel.ts (updateNodeProperties, L194-211) uses Math.max(node.width, size.width) / Math.max(node.height, size.height) for all UML nodes including pseudostates and final states. Converting a state (120x50) to a pseudostate (e.g. initial 24x24 or fork 14x48) or switching fork (14x48) to entryPoint (18x18) fails to shrink down to exact symbol dimensions. Assign size.width/size.height directly when node.umlKind === 'pseudostate' || node.umlKind === 'final', and include node.submachine in the size-recompute guard.",
+    "Important: src/model/regionGeometry.ts:42-73 (refreshDividers) overwrites orthogonal lane bounds to r.x = parent.x, r.width = parent.width (LR) or r.height = parent.y + parent.height - start (TB), erasing WP2's sidePad inset on child drag/resize. In addition, line 58 (if (!r.separatorSegments?.length) continue) permanently drops a divider if a long region label temporarily collapses its segments to [] and the label is shortened later.",
+    "Important: Cross-package contract mismatch with WP3 at src/model/visibleProjection.ts (role: view.role ?? 'composite') and tests/editor/rendering.test.tsx. WP1 upgrades legacy role === undefined regions to 'composite', whereas WP3 currently distinguishes plain regions ('一般區域' in Inspector + dashed purple border in UmlShapes.tsx). Align with M03 before final integration so Inspector options and rendering tests stay consistent.",
+    "Minor: src/model/serialization.ts (importExternalGraph) falls back to label: id for non-SMD external nodes even when umlKind === 'pseudostate' or 'final' (and anonymous is omitted), causing internal IDs to render below pseudostate/final symbols via computeNodeLabelBox. Only fall back to id when umlKind === undefined.",
+    "Minor: src/model/umlValidation.ts:53-54 checks Boolean(to) / Boolean(from) (pseudostateKind) for uml-fork-target / uml-join-source, which misses a node with umlKind === 'pseudostate' whose pseudostateKind is unset; also check umlKind === 'pseudostate'.",
+    "Minor: src/model/smdAdapter.ts:19 copies root.displayName into metadata without validating typeof root.displayName === 'string' (unlike region/vertex displayName). Also in smdAdapter.ts:44-58, named or multi-root regions (parentId === null) emit role: 'orthogonal-region' without an enclosing composite; confirm expected border/separator rendering with WP3."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at 5e9d48aff85dcf5b8083606ba9cf5da0a5f7b08f in an isolated detached worktree: tsc --noEmit (0 errors), vitest run (15 files, 105/105 passed), vite build (63 modules transformed) - exit 0",
+    "Trial merge of WP2 ea87ad028909ddb1415a09c1a6146a09180cf04b onto M01 5e9d48aff85dcf5b8083606ba9cf5da0a5f7b08f (detached worktree, --no-commit): clean auto-merge (exit 0); py scripts/run_checks.py passed with tsc --noEmit (0 errors), vitest run (17 files, 134/134 passed), vite build (63 modules) - exit 0"
+  ],
+  "inspected_commit": "5e9d48aff85dcf5b8083606ba9cf5da0a5f7b08f",
+  "evidence": [
+    "Checked git diff --stat 2f928ce..5e9d48a and git diff ea87ad0:src/editor/umlGeometry.ts 5e9d48a:src/editor/umlGeometry.ts (identical copy); reviewed all WP1 modified/added files (src/types/graph.ts, src/editor/backend.ts, src/editor/presets.ts, src/editor/session.ts, src/metrics/metrics.ts, src/model/*, 4 fixtures/*.smd.json, and all new/updated test suites) against Group N src/model/uml.py and WP3."
+  ]
+}

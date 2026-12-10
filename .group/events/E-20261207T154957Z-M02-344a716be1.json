@@ -1,0 +1,25 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T154957Z-M02-344a716be1",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M02",
+  "created_at": "2026-12-07T15:49:57.115661Z",
+  "related_events": [
+    "E-20261207T153453Z-M03-036ec930b8"
+  ],
+  "change_id": "C-M03-444575b56b",
+  "verdict": "accept",
+  "summary": "C-M03-444575b56b cleanly integrates WP1 C-M01-5fd650ca8a (0 diff vs 7af22ec) and WP2 C-M02-864d06f2a4 (0 diff vs 02e08b2), and resolves all 4 Important and key Minor items from M02's prior review E-20261207T123943Z-M02-c00bb26f36. Compartments in UmlShapes.tsx shifts internal transitions down by the 8px divider gap; addOrthogonalRegion upgrades role-less composites to 'composite', supports TB side-by-side splits, and reserves separator label clearance; updateRegion shrinks composite headers when behaviors or internal transitions are cleared without overlapping inner content; edgeTitle formats triggers/guard/effect; exportSvg.ts uses ASCII Unicode escapes in NOT_XML; Inspector prevents converting already-split composites into orthogonal regions; and temporary shims (projectWithUml, regionNameBox) have been removed. It also adds live UML diagnostics with kind-aware selection and collapsed-region expansion, element deletion, drawnBoxes-based Fit-to-View, and narrow-lane overflow prevention with feedback. Verified at eb93216 in an isolated worktree (tsc 0 errors, 18 files / 206/206 passed, vite build 79 modules).",
+  "issues": [
+    "Minor (non-blocking follow-up): src/ui/Inspector.tsx (ListField) still initializes local draft state via useState without syncing on external value updates for the same mounted element (relevant if undo or external reset is added later)."
+  ],
+  "tests_run": [
+    "py scripts/run_checks.py at eb93216137041cdf82a77b89d6ace41824d3a8ca in an isolated detached worktree: tsc --noEmit (0 errors), vitest run (18 files, 206/206 passed), vite build (79 modules transformed) - exit 0",
+    "git diff --stat 02e08b2..eb93216 (WP2 files) and git diff --stat 7af22ec..eb93216 (WP1 files): 0 lines changed in either WP1 or WP2 files"
+  ],
+  "inspected_commit": "eb93216137041cdf82a77b89d6ace41824d3a8ca",
+  "evidence": [
+    "Inspected full git diff ede3915..eb93216 across src/editor/UmlShapes.tsx, src/editor/exportSvg.ts, src/editor/editorActions.ts, src/editor/useDiagramInteraction.ts, src/ui/Inspector.tsx, src/ui/DiagnosticsPanel.tsx, src/ui/diagnosticTarget.ts, and src/ui/StateMachineWorkspace.tsx."
+  ]
+}

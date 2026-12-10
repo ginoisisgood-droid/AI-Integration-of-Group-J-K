@@ -1,0 +1,29 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261207T141657Z-M01-c3b6848486",
+  "event_type": "review",
+  "group_id": "GROUP-MN",
+  "person_id": "M01",
+  "created_at": "2026-12-07T14:16:57.011925Z",
+  "related_events": [
+    "E-20261207T135532Z-M03-6e578b027c"
+  ],
+  "change_id": "C-M03-d8bc03f897",
+  "verdict": "accept_with_changes",
+  "summary": "新版已修好窄複合狀態分割後無法重開，以及符合畫面裁切長名稱。UML 診斷、刪除及複合狀態連線已接入。建議修正診斷目標辨識，避免選錯後刪除無關節點。",
+  "issues": [
+    "高優先｜src/ui/StateMachineWorkspace.tsx:114–119、src/ui/DiagnosticsPanel.tsx:23。診斷只帶 ID，而舊檔允許節點與轉移共用 ID。已用可正常開啟的 1.1 檔重現：讓有觸發條件的起點出線和另一個普通狀態都使用 duplicate。點轉移警告會選到普通狀態，按 Delete 會刪掉該普通狀態，原連線仍在。請讓 WP1 的 UmlDiagnostic 同時回傳目標種類，並讓 WP3 依種類與 ID 共同選取。",
+    "src/ui/StateMachineWorkspace.tsx:114–119。已重現點擊收合區域內的終點診斷，只打開屬性面板，畫布上仍找不到該終點。請提示目標在收合區域內，並提供展開或定位方式。",
+    "尚待團隊確認驗收範圍：連線標籤拖曳與課堂黑白 SVG 見分工計畫第 WP3 節，GitHub 的 assignment.md 未逐項列出。多個頂層 SMD 區域的外框也仍是提案已知事項。"
+  ],
+  "tests_run": [
+    "提案的 4157eb7b922bb4600a0187ad29d414defab6ae25 獨立副本執行 scripts/run_checks.py，192/192 項通過，型別檢查與建置成功。",
+    "另執行 5 個重現與回歸測試。確認橫、直向都能分割寬 20 px 的複合狀態並存檔重開，長名稱可納入 Fit to View，並以模擬 DOM 重現同 ID 誤選及誤刪、收合目標不可見。未進行完整人工瀏覽器驗收。",
+    "同一個 M03 版本與 M01 最新 C-M01-5fd650ca8a 的程式樹在獨立副本試整合，沿用 M02 C-M02-864d06f2a4，199/199 項及建置通過。M01 的新版已修正分割 Session 造成的過時歸屬警告。"
+  ],
+  "inspected_commit": "4157eb7b922bb4600a0187ad29d414defab6ae25",
+  "evidence": [
+    "M03 本次提案 C-M03-d8bc03f897，發布事件 E-20261207T135532Z-M03-6e578b027c。",
+    "上一輪 M01 審查 E-20261207T132722Z-M01-94f63f7493。"
+  ]
+}

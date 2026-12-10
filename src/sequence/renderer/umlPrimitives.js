@@ -733,8 +733,8 @@ export function drawCombinedFragment(svg, fragment, geometry, options = {}) {
     x,
     y,
     width: tabWidth,
-    height: 23,
-    notch: 9,
+    height: 25,
+    notch: 10,
     className: "dsd-fragment-tag",
   });
   tagGroup.insertBefore(tab, label);
@@ -954,4 +954,5 @@ export function getGatePosition(geometry, gate) {
       throw new Error(`Invalid gate side: ${gate?.side}`);
   }
 }
+
 

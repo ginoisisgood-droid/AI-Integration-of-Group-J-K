@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, copyFile, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import test from 'node:test';
+import { preview } from 'vite';
 
 
 
@@ -88,7 +89,7 @@ async function connect(url) {
         const timeout = setTimeout(() => {
           pending.delete(id);
           reject(new Error(`Chromium DevTools timed out: ${method}`));
-        }, 10_000);
+        }, 30_000);
         pending.set(id, { resolve, reject, timeout });
         socket.send(JSON.stringify({ id, method, params, sessionId }));
       });
@@ -142,7 +143,7 @@ async function startBrowser(t) {
       if (launchError) throw launchError;
       if (browser.exitCode !== null) throw new Error(`Browser exited with code ${browser.exitCode}.`);
       return readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch((error) => {
-        if (error.code !== 'ENOENT') throw error;
+        if (!['ENOENT','EBUSY'].includes(error.code)) throw error;
         return undefined;
       });
     }, 'Chromium did not open its DevTools endpoint.')).trim().split(/\r?\n/);
@@ -245,7 +246,11 @@ function diagramDriver(cdp) {
 test('Three workspaces and editable J/K checkout in the unified host', async t => {
   const cdp = await startBrowser(t);
   const driver = diagramDriver(cdp);
-  await cdp.send('Page.navigate', {url:process.env.STUDIO_URL || 'http://127.0.0.1:5173/'});
+  const server = process.env.STUDIO_URL ? null : await preview({preview:{host:'127.0.0.1',port:0}});
+  if (server) t.after(() => server.close());
+  const url = new URL(process.env.STUDIO_URL || server.resolvedUrls.local[0]).href;
+  if (process.env.BROWSER_PROXY_LOCAL === '1') await proxyTestServer(cdp,url);
+  await cdp.send('Page.navigate',{url});
   await until(() => driver.evaluate(() => document.querySelectorAll('[role=tab]').length === 3),'three tabs');
   for (const index of [0,2,1]) {
     await driver.evaluate(i => document.querySelectorAll('[role=tab]')[i].click(), index);
@@ -295,5 +300,46 @@ test('Three workspaces and editable J/K checkout in the unified host', async t =
   await driver.evaluate(()=>[...document.querySelectorAll('.sequence-workspace button')].find(b=>b.textContent.includes('Save to Browser')).click());
   await driver.evaluate(()=>[...document.querySelectorAll('.sequence-workspace button')].find(b=>b.textContent.includes('Load Preset')).click());
   assert.deepEqual(await geometry(),beforeSave);
+  for (const [index, name] of ['State Machine', 'Sequence', 'Activity'].entries()) {
+    await t.test(name + ' shortcut downloads JSON and Open JSON restores the file', async () => {
+      await driver.evaluate(i => document.querySelectorAll('[role=tab]')[i].click(), index);
+      const current = '.workspace-slot:not([hidden])';
+      if (index === 0) await driver.evaluate(s => [...document.querySelector(s).querySelectorAll('button')].find(b => b.textContent.trim() === 'Load Preset').click(), current);
+      async function download(shortcut) {
+        const dir = await mkdtemp(join(tmpdir(), 'jk-json-'));
+        t.after(() => rm(dir, {recursive:true,force:true}));
+        await cdp.send('Page.setDownloadBehavior', {behavior:'allow', downloadPath:dir});
+        if (shortcut) {
+          for (const type of ['keyDown','keyUp']) await cdp.send('Input.dispatchKeyEvent',{type,modifiers:2,key:'s',code:'KeyS',windowsVirtualKeyCode:83});
+        } else await driver.click(current+' [data-save-json]');
+        const file = await until(async () => (await readdir(dir)).find(f=>f.endsWith('.json')), 'expected downloaded JSON');
+        const path = join(dir,file);
+        return {path, model:JSON.parse(await readFile(path,'utf8'))};
+      }
+      const first = await download(true);
+      cdp.on('Page.javascriptDialogOpening', () => cdp.send('Page.handleJavaScriptDialog',{accept:true}));
+      const input = current + (index===2 ? ' #file-input' : ' input[aria-label="Open JSON"]');
+      const {root} = await cdp.send('DOM.getDocument');
+      const {nodeId} = await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:input});
+      const imported = join(dirname(first.path),'roundtrip-proof.json');
+      await copyFile(first.path,imported);
+      await cdp.send('DOM.setFileInputFiles',{nodeId,files:[imported]});
+      if(index!==2) await until(()=>driver.evaluate(s=>/已匯入|還原|載入儲存檔完成/.test(document.querySelector(s).innerText),current),'JSON loaded');
+      if(index===2) await until(()=>driver.evaluate(()=>document.querySelector('.activity-workspace #doc-name')?.value === 'roundtrip-proof'), 'Activity JSON restored');
+      const second = await download(false);
+      if(index===2) {
+        delete first.model.meta.savedAt;
+        delete second.model.meta.savedAt;
+      }
+      assert.deepEqual(second.model,first.model);
+    });
+  }
 });
+
+
+
+
+
+
+
 

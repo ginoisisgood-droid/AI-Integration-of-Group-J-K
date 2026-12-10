@@ -4,6 +4,8 @@
 
 這是 J/K 的 Sequence Diagram 整合專案。它把 Pretty Sequence Diagrams 的 Process Algebra 輸入接進 K 組的課堂 client，讓同一張圖可以自動排列、拖曳編輯、存成 JSON，並匯出成 SVG。
 
+**第一次使用？** 從下方的啟動步驟開始。要把其他組的資料接進來，請看[輸入與存檔格式](#輸入與存檔格式)。要共同修改程式，請看[小組協作](#小組協作)。
+
 ## 第一次從 GitHub 開啟
 
 需要 VS Code、Git 和 Node.js 22 或更新版。這個專案使用原生 JavaScript modules，下載後即可啟動。
@@ -36,6 +38,18 @@
 3. 點 **Save Layout** 再重新整理。瀏覽器會還原上一張已開啟且有存檔的圖。**Export JSON** 可把版面傳給組員，對方按 **Import JSON** 即可接著編輯。**Export SVG** 產生可放進報告的向量圖。localStorage 依瀏覽器與網站 origin 分開。
 4. 用 **Import JSON** 開啟 `web/pretty/fragments.json` 可驗證同一個 interaction 在不同 operand 中出現多次。匯入後的 **Revert Opened Layout** 回到本次開啟或最近儲存的版面。
 
+## 輸入與存檔格式
+
+在工具列按 **Import JSON** 開檔。先確認手上的 JSON 屬於哪一種：
+
+| 輸入 | 如何辨認 | 開啟後會發生什麼 |
+| --- | --- | --- |
+| Pretty 範例 | 有 `algebra` 和 `model.participants` | parser 讀取運算式，adapter 展開每一次訊息，再自動排列。可直接試用 [workflow.json](web/pretty/workflow.json)。 |
+| K 組 RawDiagram | 有 `diagramId`、`lifelines`、`messages`，尚未配置座標 | 依照參與者與 fragment 成員計算初始位置。可試用[六線測例](web/shared/six-eleven.json)。 |
+| 已匯出的 LayoutModel | lifeline 有 `x`、message 有 `y`，方框有位置與大小 | 還原匯出時的排列、座標與互動清單。 |
+
+**在同一台電腦繼續編輯**，按 **Save Layout**，下次使用同一個瀏覽器和網址就能接續。**要把可編輯成果交給組員**，按 **Export JSON**，請對方用 **Import JSON** 開啟。報告需要插圖時使用 **Export SVG**。
+
 ## 資料怎麼流動
 
 | 階段 | 程式與責任 | 驗證 |
@@ -59,6 +73,10 @@ node --test qa/browser.mjs
 ```powershell
 $env:BROWSER_PATH = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 ```
+
+## 小組協作
+
+先閱讀 [COLLABORATION_SKILL.md](COLLABORATION_SKILL.md)，再用 `uv run groupctl status --json` 查看分支、變更與小組事件。這份文件給組員和協作 AI 使用，說明如何同步工作、發布變更與審查整合。手動操作編輯器的說明收在 [USER_MANUAL.md](USER_MANUAL.md)。
 
 ## 來源與共同整合
 
